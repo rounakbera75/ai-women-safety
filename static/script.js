@@ -184,12 +184,25 @@ document.addEventListener("DOMContentLoaded", () => {
     fetchCommunityPins();
     runAutonomousAIScan();
 
-    // 7. Auto continuous watchPosition
+    // 7. Auto continuous watchPosition — update map beacon in real-time
     if ("geolocation" in navigator) {
         navigator.geolocation.watchPosition(
-            (pos) => handlePositionSuccess(pos, false),
+            (pos) => {
+                // Always update lat/lon and move map marker to real location
+                appState.latitude = pos.coords.latitude;
+                appState.longitude = pos.coords.longitude;
+                appState.accuracy = pos.coords.accuracy;
+                updateMapUserPosition(pos.coords.latitude, pos.coords.longitude);
+                // Update coord pills silently
+                const latEl = document.getElementById("currentLat");
+                const lonEl = document.getElementById("currentLon");
+                const accEl = document.getElementById("currentAccuracy");
+                if (latEl) latEl.textContent = pos.coords.latitude.toFixed(5);
+                if (lonEl) lonEl.textContent = pos.coords.longitude.toFixed(5);
+                if (accEl) accEl.textContent = pos.coords.accuracy ? `±${Math.round(pos.coords.accuracy)}m` : "High";
+            },
             (err) => console.log("WatchPosition status:", err.message),
-            { enableHighAccuracy: true, maximumAge: 8000, timeout: 15000 }
+            { enableHighAccuracy: true, maximumAge: 3000, timeout: 20000 }
         );
     }
 });
@@ -979,7 +992,11 @@ function createMapUserMarker(lat, lon) {
 }
 
 function updateMapUserPosition(lat, lon) {
-    if (!appState.map) return;
+    if (!appState.map) {
+        // Map not ready yet — try again shortly
+        setTimeout(() => updateMapUserPosition(lat, lon), 600);
+        return;
+    }
     if (appState.userMarker) {
         appState.userMarker.setLatLng([lat, lon]);
     } else {
@@ -987,7 +1004,8 @@ function updateMapUserPosition(lat, lon) {
     }
     if (appState.radarCircle) { appState.radarCircle.setLatLng([lat, lon]); }
     if (outerRadarCircle) { outerRadarCircle.setLatLng([lat, lon]); }
-    // Don't auto-pan if user has scrolled the map away — only gentle pan if very off-center
+    // Always center map on user's real GPS position
+    appState.map.setView([lat, lon], 16);
 }
 
 // Community Pins

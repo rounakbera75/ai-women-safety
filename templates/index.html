@@ -306,6 +306,10 @@
                 <!-- Leaflet Interactive Map Container -->
                 <div class="map-wrapper-relative">
                     <div id="safetyMap" class="safety-map-container"></div>
+                    <!-- Floating Locate Me Button inside map -->
+                    <button type="button" class="map-locate-fab" onclick="recenterMapOnUser(); detectUserLocation(true);" title="Find My Live Location on Map">
+                        📍 Find Me
+                    </button>
                     <div id="mapRouteOverlay" class="map-route-badge" style="display: none;">
                         <span id="mapRouteText">🚗 Route to Police: 0.8 km • ~2 min ETA</span>
                         <button type="button" class="btn-clear-route" onclick="clearNavigationRoute()">✕</button>
