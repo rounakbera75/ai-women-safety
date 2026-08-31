@@ -634,13 +634,19 @@ body {
 .map-wrapper-relative { position: relative; margin-bottom: 14px; }
 
 .safety-map-container {
-    height: 340px;
+    height: 480px;
     width: 100%;
     border-radius: var(--radius-md);
     border: 1px solid rgba(59,130,246,0.3);
     overflow: hidden;
     background: #0D1B2A;
     box-shadow: 0 0 20px rgba(6,182,212,0.12), inset 0 0 40px rgba(0,0,0,0.5);
+}
+
+@media (max-width: 600px) {
+    .safety-map-container {
+        height: 320px;
+    }
 }
 
 .map-route-badge {
