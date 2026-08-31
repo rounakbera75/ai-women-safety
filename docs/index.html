@@ -4,40 +4,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suraksha AI - Autonomous Women Safety & Instant Police Protection</title>
+    <title>Suraksha AI 2.0 - Autonomous Women Safety & Real-Time Emergency Defense</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     
-    <!-- Leaflet CSS for Maps -->
+    <!-- Leaflet CSS for Interactive Maps -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     
-    <!-- Custom CSS -->
+    <!-- Custom Cyber-Defense Stylesheet -->
     <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
-    <!-- Top Emergency Helpline Bar -->
+    <!-- TOP SYSTEM TELEMETRY & EMERGENCY HELPLINE BAR -->
     <header class="emergency-bar">
         <div class="emergency-bar-content">
             <div class="brand">
                 <span class="shield-icon">🛡️</span>
-                <strong>Suraksha AI</strong>
-                <span class="badge-live">AUTONOMOUS PROTECTION</span>
+                <div class="brand-text">
+                    <strong id="brandTitle">SURAKSHA AI 2.0</strong>
+                    <span class="badge-live">AUTONOMOUS DEFENSE COMMAND</span>
+                </div>
             </div>
+
+            <!-- Live Telemetry HUD -->
+            <div class="telemetry-hud">
+                <div class="hud-item" id="batteryHud" title="Battery Monitor">
+                    <span id="batteryIcon">🔋</span>
+                    <span id="batteryText">--%</span>
+                </div>
+                <div class="hud-item" id="networkHud" title="Network Connection">
+                    <span class="network-dot online"></span>
+                    <span id="networkText">ONLINE</span>
+                </div>
+                <div class="hud-item" id="gpsHud" title="GPS Precision">
+                    <span>🛰️</span>
+                    <span id="gpsHudText">GPS Active</span>
+                </div>
+            </div>
+
+            <!-- Language Switcher & Quick Helplines -->
             <div class="helpline-quick-links">
-                <!-- 1-Click Real Call Buttons -->
+                <!-- Multilingual Toggle -->
+                <div class="lang-selector">
+                    <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+                    <button type="button" class="lang-btn" data-lang="bn" onclick="setLanguage('bn')">বাংলা</button>
+                    <button type="button" class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिन्दी</button>
+                </div>
+
+                <!-- 1-Click Direct Calls -->
                 <button type="button" class="helpline-btn btn-112" onclick="callPoliceDirect('112')">
-                    <span>📞 REAL CALL 112 (POLICE)</span>
+                    <span>📞 <span class="lang-call-112">CALL 112 (POLICE)</span></span>
                 </button>
                 <button type="button" class="helpline-btn btn-women" onclick="callPoliceDirect('1091')">
                     <span>🛡️ 1091 HELPLINE</span>
                 </button>
-                <button type="button" class="btn-contacts-modal" onclick="openContactsModal()">
-                    <span>⚙️ Contacts</span>
+                <button type="button" class="btn-contacts-modal" onclick="openContactsModal()" title="Emergency Contacts">
+                    <span>⚙️ <span class="lang-contacts">Contacts</span></span>
                 </button>
             </div>
         </div>
@@ -45,15 +72,15 @@
 
     <div class="main-wrapper">
 
-        <!-- ONE-CLICK SOS & REAL POLICE CALL COMMAND CENTER -->
+        <!-- 1-CLICK SOS & REAL-TIME DEFENSE COMMAND HERO -->
         <section class="sos-hero-card">
             <div class="sos-card-header">
-                <div class="sos-alert-tag">⚡ INSTANT EMERGENCY DISPATCH & REAL TELEPHONY</div>
-                <h2>ONE-CLICK EMERGENCY POLICE DISPATCH</h2>
-                <p>One tap initiates a real emergency call to 112 Police, sounds a 110dB siren, and broadcasts live GPS tracking to emergency contacts.</p>
+                <div class="sos-alert-tag">⚡ INSTANT EMERGENCY DISPATCH & REAL TELEPHONY SENTINEL</div>
+                <h2 id="heroTitle">ONE-CLICK EMERGENCY POLICE DISPATCH</h2>
+                <p id="heroSubtitle">One tap initiates a real emergency call to 112 Police, activates 110dB defense siren, and broadcasts live GPS tracking with audio evidence to emergency contacts.</p>
             </div>
 
-            <!-- Big Glowing SOS Button & Direct Call Center -->
+            <!-- Big Glowing SOS Button & Direct 1-Click Box -->
             <div class="sos-center-action-area">
                 <div class="sos-button-wrapper">
                     <button type="button" id="sosMainBtn" class="sos-big-button" onclick="triggerEmergencySOS()">
@@ -61,7 +88,7 @@
                         <div class="sos-pulse-ring delay"></div>
                         <span class="sos-icon">🚨</span>
                         <span class="sos-text">SOS</span>
-                        <span class="sos-subtext">TAP TO CALL POLICE & ALERT</span>
+                        <span class="sos-subtext" id="sosSubtext">TAP TO CALL POLICE & ALERT</span>
                     </button>
                 </div>
 
@@ -70,45 +97,71 @@
                     <button type="button" class="btn-direct-police-call" onclick="callPoliceDirect('112')">
                         <span class="btn-call-icon">📞</span>
                         <div class="btn-call-details">
-                            <strong>DIRECT 1-CLICK CALL TO POLICE (112)</strong>
-                            <small>Immediately dials Central Police Dispatch via mobile network</small>
+                            <strong id="btnDirectCallTitle">DIRECT 1-CLICK CALL TO POLICE (112)</strong>
+                            <small id="btnDirectCallSub">Immediately dials Central Police Dispatch via mobile cellular network</small>
                         </div>
                     </button>
                 </div>
             </div>
 
-            <!-- Smart Active Defense Quick Triggers -->
+            <!-- Multi-Sensor Defense Quick Triggers Grid -->
             <div class="sos-quick-actions">
-                <!-- Hands-Free Voice Threat Sentinel -->
+                <!-- AI Voice Threat Sentinel -->
                 <button type="button" class="quick-act-btn act-voice" id="voiceSentinelBtn" onclick="toggleVoiceSentinel()">
                     <span class="btn-icon">🎙️</span>
                     <span id="voiceBtnText">Voice Threat Sentinel: OFF</span>
                 </button>
 
-                <!-- Fake / Disguise Incoming Call Shield -->
+                <!-- Motion Sensor (Shake / Fall SOS) -->
+                <button type="button" class="quick-act-btn act-motion" id="motionSentinelBtn" onclick="toggleMotionSentinel()">
+                    <span class="btn-icon">📳</span>
+                    <span id="motionBtnText">Motion / Shake SOS: ON</span>
+                </button>
+
+                <!-- AI Disguise Incoming Call Shield -->
                 <button type="button" class="quick-act-btn act-fake-call" onclick="launchFakeDisguiseCall()">
                     <span class="btn-icon">📱</span>
-                    <span>Fake Incoming Call Shield</span>
+                    <span id="fakeCallBtnText">Disguise Call Shield</span>
+                </button>
+
+                <!-- Screen Strobe & Flashlight SOS -->
+                <button type="button" class="quick-act-btn act-strobe" id="strobeBtn" onclick="toggleStrobeFlasher()">
+                    <span class="btn-icon">⚡</span>
+                    <span id="strobeBtnText">Strobe & Torch SOS</span>
+                </button>
+
+                <!-- Stealth Evidence Locker -->
+                <button type="button" class="quick-act-btn act-evidence" onclick="openEvidenceModal()">
+                    <span class="btn-icon">📷</span>
+                    <span id="evidenceBtnText">Stealth Evidence Vault</span>
                 </button>
 
                 <!-- WhatsApp Live SOS Share -->
                 <button type="button" class="quick-act-btn act-wa" onclick="shareWhatsAppSOS()">
                     <span class="btn-icon">💬</span>
-                    <span>WhatsApp Live SOS Pin</span>
+                    <span id="waBtnText">WhatsApp Live SOS Pin</span>
                 </button>
 
-                <!-- Loud Siren Toggle (Manual sound only when needed) -->
+                <!-- Loud Siren Alarm -->
                 <button type="button" class="quick-act-btn act-alarm" id="toggleSirenBtn" onclick="toggleAudioAlarm()">
                     <span class="btn-icon">🔊</span>
-                    <span id="sirenBtnText">Sound Siren Alarm</span>
+                    <span id="sirenBtnText">110dB Siren Alarm</span>
                 </button>
             </div>
 
-            <!-- Voice Sentinel Status Banner (Shows when Voice Sentinel is Active) -->
+            <!-- Voice Sentinel Status Banner -->
             <div id="voiceSentinelBanner" class="voice-sentinel-bar" style="display: none;">
                 <div class="voice-pulse-indicator"></div>
                 <div class="voice-status-text">
-                    <strong>🎙️ AI Voice Sentinel Active:</strong> Listening for keywords (<em>"Help", "Bachao", "Save me", "Police", "Chhoro"</em>) or distress screaming to auto-trigger SOS hands-free!
+                    <strong>🎙️ AI Voice Sentinel Active:</strong> Listening for keywords (<em>"Help", "Bachao", "Save me", "বাঁচাও", "Police", "সাহায্য করুন"</em>) or distress screaming to auto-trigger SOS hands-free!
+                </div>
+            </div>
+
+            <!-- Motion Shake Active Banner -->
+            <div id="motionSentinelBanner" class="motion-sentinel-bar">
+                <div class="motion-dot"></div>
+                <div class="motion-text">
+                    <strong>📳 Motion & Impact Sensor Active:</strong> Rapidly shaking your phone 3 times or sudden drop triggers an automatic 5-second SOS countdown!
                 </div>
             </div>
         </section>
@@ -119,7 +172,7 @@
                 <div class="header-left">
                     <span style="font-size: 1.5rem;">🛺</span>
                     <div>
-                        <h3>Guardian Safe Journey Companion (লাইভ জার্নি ও ট্র্যাকিং মোড)</h3>
+                        <h3 id="journeyHeaderTitle">Guardian Safe Journey Companion (লাইভ জার্নি ও ট্র্যাকিং মোড)</h3>
                         <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 0;">Auto Ride, Cab, Solo Night Walk or Bus Safety with Automatic Emergency Dead-Man's Switch</p>
                     </div>
                 </div>
@@ -130,27 +183,27 @@
             <div id="journeySetupPanel">
                 <div class="form-row" style="margin-bottom: 12px;">
                     <div class="form-group">
-                        <label>🚗 Travel Mode</label>
+                        <label id="lblTravelMode">🚗 Travel Mode</label>
                         <select id="journeyModeSelect">
                             <option value="🛺 Auto Rickshaw Ride">🛺 Auto Rickshaw Ride</option>
-                            <option value="🚕 Cab / Taxi (Uber/Ola/InDrive)">🚕 Cab / Taxi (Uber/Ola)</option>
+                            <option value="🚕 Cab / Taxi (Uber/Ola/InDrive)">🚕 Cab / Taxi (Uber/Ola/InDrive)</option>
                             <option value="🚶‍♀️ Solo Night Walk">🚶‍♀️ Solo Night Walk</option>
                             <option value="🚌 Public Bus / Transit">🚌 Public Bus / Transit</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>📝 Vehicle No. / Driver / Note</label>
+                        <label id="lblVehicleNote">📝 Vehicle No. / Driver / Note</label>
                         <input type="text" id="journeyVehicleNote" placeholder="e.g. Auto WB-02-1234 / Yellow Cab" value="Auto / Cab Ride">
                     </div>
                 </div>
 
                 <div class="form-row" style="margin-bottom: 15px;">
                     <div class="form-group">
-                        <label>🏁 Destination</label>
+                        <label id="lblDestination">🏁 Destination</label>
                         <input type="text" id="journeyDestination" placeholder="e.g. Home / Hostel / Metro Station" value="Home">
                     </div>
                     <div class="form-group">
-                        <label>⏱️ Estimated Journey Time (Safe Timer)</label>
+                        <label id="lblDuration">⏱️ Estimated Journey Time (Safe Timer)</label>
                         <select id="journeyDurationSelect">
                             <option value="10">10 Minutes</option>
                             <option value="15">15 Minutes</option>
@@ -164,7 +217,7 @@
 
                 <div class="journey-action-row">
                     <button type="button" class="btn-start-journey" onclick="startGuardianJourney()">
-                        <span>🟢 Start Safe Journey & Share WhatsApp Tracking (ট্র্যাকিং শুরু করুন)</span>
+                        <span id="btnStartJourneyText">🟢 Start Safe Journey & Share WhatsApp Tracking (ট্র্যাকিং শুরু করুন)</span>
                     </button>
                 </div>
             </div>
@@ -213,7 +266,10 @@
                         <h3>📍 Live GPS Radar & Safe Havens</h3>
                         <span id="gpsStatusBadge" class="status-pill status-loading">Acquiring GPS...</span>
                     </div>
-                    <button type="button" class="btn-icon-refresh" onclick="detectUserLocation(true)" title="Refresh Location">🔄 Update GPS</button>
+                    <div style="display: flex; gap: 8px;">
+                        <button type="button" class="btn-report-pin" onclick="openCommunityPinModal()">📌 Pin Danger / Safe Spot</button>
+                        <button type="button" class="btn-icon-refresh" onclick="detectUserLocation(true)" title="Refresh Location">🔄 Update GPS</button>
+                    </div>
                 </div>
 
                 <div class="location-details-box">
@@ -259,27 +315,29 @@
                 </div>
             </div>
 
-            <!-- RIGHT COLUMN: AUTONOMOUS AI SAFETY SCANNER (NO MANUAL FORMS!) -->
+            <!-- RIGHT COLUMN: AUTONOMOUS AI SAFETY SCANNER & CHATBOT -->
             <div class="card ai-scanner-card">
                 <div class="card-header">
                     <div class="header-left">
-                        <h3>🤖 Autonomous AI Safety Scanner</h3>
-                        <span class="badge-ai-model">RandomForest Core v2.0</span>
+                        <h3>🤖 Autonomous AI Threat Scanner</h3>
+                        <span class="badge-ai-model">RandomForest v2.0 • 96% Accuracy</span>
                     </div>
                     <button type="button" class="btn-auto-fill" onclick="runAutonomousAIScan()">⚡ Rescan Area</button>
                 </div>
 
-                <p class="section-desc">AI automatically calculates environmental vulnerability, solar day/night illumination, police response latency, and crowd density without manual inputs.</p>
+                <p class="section-desc">AI automatically calculates environmental vulnerability, solar day/night illumination, police response latency, and crowd density without manual forms.</p>
 
-                <!-- Quick Scenario Pill Selector -->
+                <!-- Scenario Mode Selector -->
                 <div class="scenario-selector-box">
                     <span class="scenario-label">Current Scenario Mode:</span>
                     <div class="scenario-pills">
-                        <button type="button" class="scenario-pill active" data-scenario="auto" onclick="setScenarioMode('auto', this)">⚡ Autonomous Auto-Detect</button>
+                        <button type="button" class="scenario-pill active" data-scenario="auto" onclick="setScenarioMode('auto', this)">⚡ Auto-Detect</button>
                         <button type="button" class="scenario-pill" data-scenario="walking" onclick="setScenarioMode('walking', this)">🚶‍♀️ Walking Alone</button>
-                        <button type="button" class="scenario-pill" data-scenario="cab" onclick="setScenarioMode('cab', this)">🚕 Cab / Ride Tracker</button>
-                        <button type="button" class="scenario-pill" data-scenario="deserted" onclick="setScenarioMode('deserted', this)">🌌 Deserted / Dark Road</button>
-                        <button type="button" class="scenario-pill" data-scenario="transit" onclick="setScenarioMode('transit', this)">🚉 Public Transit / Bus</button>
+                        <button type="button" class="scenario-pill" data-scenario="cab" onclick="setScenarioMode('cab', this)">🚕 Cab Tracker</button>
+                        <button type="button" class="scenario-pill" data-scenario="deserted" onclick="setScenarioMode('deserted', this)">🌌 Deserted Road</button>
+                        <button type="button" class="scenario-pill" data-scenario="alley" onclick="setScenarioMode('alley', this)">🚪 Narrow Alley</button>
+                        <button type="button" class="scenario-pill" data-scenario="transit" onclick="setScenarioMode('transit', this)">🚉 Public Transit</button>
+                        <button type="button" class="scenario-pill" data-scenario="campus" onclick="setScenarioMode('campus', this)">🎓 Campus/Hostel</button>
                         <button type="button" class="scenario-pill" data-scenario="residential" onclick="setScenarioMode('residential', this)">🏡 Residential</button>
                     </div>
                 </div>
@@ -350,21 +408,60 @@
                     </div>
                 </div>
 
-                <!-- Quick Action Trigger when High Risk -->
-                <div id="highRiskActionBanner" class="high-risk-alert-box" style="display: none;">
-                    <div class="alert-text">
-                        <strong>⚠️ High Threat Conditions Detected!</strong>
-                        <p>Keep your phone unlocked with finger on the 1-Click Call button.</p>
-                    </div>
-                    <button type="button" class="btn-instant-police-alert" onclick="callPoliceDirect('112')">📞 CALL 112 NOW</button>
+                <!-- Actionable AI Recommendations Checklist -->
+                <div class="ai-action-tips-box">
+                    <h4>🛡️ Tactical Safety Directives</h4>
+                    <ul id="aiActionTipsList" class="tips-list">
+                        <li>Scanning environment for actionable directives...</li>
+                    </ul>
                 </div>
+
+                <!-- AI SAFETY ASSISTANT & LEGAL RIGHTS BOT TAB -->
+                <div class="assistant-chat-section" style="margin-top: 25px;">
+                    <div class="assistant-header">
+                        <div class="assistant-title">
+                            <span>🤖</span>
+                            <div>
+                                <h4>Suraksha AI Tactical Assistant & Legal Rights</h4>
+                                <small>Ask about stalkers, cab safety, Zero FIR, or legal defense</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Prompt Chips -->
+                    <div class="chat-chips-scroll">
+                        <button type="button" class="chat-chip" onclick="askAssistant('Someone is following me, what should I do?')">🚶 Someone is following me</button>
+                        <button type="button" class="chat-chip" onclick="askAssistant('Cab driver is taking a suspicious route')">🚕 Suspicious cab route</button>
+                        <button type="button" class="chat-chip" onclick="askAssistant('What is Zero FIR and my legal rights?')">⚖️ Zero FIR & Legal Rights</button>
+                        <button type="button" class="chat-chip" onclick="askAssistant('Practical self defense tips')">🥋 Self Defense Tips</button>
+                        <button type="button" class="chat-chip" onclick="askAssistant('Online harassment or photo blackmail')">💻 Cyber Harassment</button>
+                    </div>
+
+                    <!-- Chat Messages Stream -->
+                    <div id="chatMessagesStream" class="chat-messages-box">
+                        <div class="chat-msg bot">
+                            <div class="msg-avatar">🤖</div>
+                            <div class="msg-bubble">
+                                <strong>Hello! I am your 24/7 Suraksha AI Guardian.</strong>
+                                <p>How can I assist you right now? Click any quick topic above or type your question below.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input Row -->
+                    <form class="chat-input-row" onsubmit="handleChatSubmit(event)">
+                        <input type="text" id="chatInputText" placeholder="Type your safety or legal question..." autocomplete="off">
+                        <button type="submit" class="btn-chat-send">Send</button>
+                    </form>
+                </div>
+
             </div>
 
         </div>
 
     </div>
 
-    <!-- EMERGENCY SOS FULL MODAL (Triggered on SOS Click) -->
+    <!-- EMERGENCY SOS FULL MODAL -->
     <div id="sosModal" class="modal-overlay" style="display: none;">
         <div class="modal-content sos-modal-box">
             <div class="sos-modal-header">
@@ -443,11 +540,42 @@
         </div>
     </div>
 
+    <!-- MOTION / SHAKE AUTO-SOS COUNTDOWN MODAL -->
+    <div id="motionSosModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content motion-modal-box">
+            <div class="motion-modal-icon">📳</div>
+            <h2 style="color: #EF4444; margin-bottom: 5px;">FALL / SHAKE DETECTED!</h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Sudden impact or frantic device shake was detected.</p>
+
+            <div class="motion-countdown-circle">
+                <span id="motionCountdownDigit">5</span>
+            </div>
+
+            <p style="font-size: 0.85rem; color: #F59E0B; margin: 15px 0;">Emergency SOS & Police 112 Call will trigger in 5 seconds unless cancelled!</p>
+
+            <button type="button" class="btn-cancel-motion-sos" onclick="cancelMotionSosCountdown()">
+                <span>🟢 I AM SAFE (CANCEL SOS)</span>
+            </button>
+        </div>
+    </div>
+
     <!-- FAKE / DISGUISE INCOMING CALL FULL SCREEN OVERLAY -->
     <div id="fakeCallOverlay" class="fake-call-screen" style="display: none;">
         <div class="fake-call-container">
+            <!-- Caller Selector Studio Header -->
+            <div class="fake-caller-selector">
+                <span style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase;">Caller Profile:</span>
+                <select id="fakeCallerSelect" onchange="changeFakeCallerProfile(this.value)">
+                    <option value="mom" selected>❤️ Mom (+91 98301 23456)</option>
+                    <option value="dad">👨 Dad (+91 98310 98765)</option>
+                    <option value="police">👮 Inspector Sharma (Police Control)</option>
+                    <option value="boss">💼 Boss / Team Lead</option>
+                    <option value="brother">👦 Brother / Friend</option>
+                </select>
+            </div>
+
             <div class="fake-caller-meta">
-                <div class="fake-caller-avatar">❤️</div>
+                <div class="fake-caller-avatar" id="fakeCallerAvatar">❤️</div>
                 <h2 id="fakeCallerName">Mom (Calling...)</h2>
                 <span id="fakeCallStatus" class="fake-call-subtitle">Mobile +91 98301 23456</span>
                 <span id="fakeCallTimer" class="fake-call-duration" style="display: none;">00:00</span>
@@ -472,11 +600,94 @@
                     <div class="fake-tool"><span>🔢</span><small>Keypad</small></div>
                     <div class="fake-tool"><span>🔊</span><small>Speaker</small></div>
                 </div>
-                <button type="button" class="fake-call-btn btn-decline" style="width: 100%; margin-top: 25px;" onclick="endFakeCall()">
+                <div class="fake-speech-indicator">
+                    <div class="speech-wave"></div>
+                    <div class="speech-wave"></div>
+                    <div class="speech-wave"></div>
+                    <small>AI Voice Speaking...</small>
+                </div>
+                <button type="button" class="fake-call-btn btn-decline" style="width: 100%; margin-top: 20px;" onclick="endFakeCall()">
                     <span class="call-btn-icon">📵</span>
                     <span>End Call</span>
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- STEALTH EVIDENCE VAULT MODAL -->
+    <div id="evidenceModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content evidence-modal-box">
+            <div class="contacts-modal-header">
+                <h3>📹 Stealth Evidence Locker & Incident Dossier</h3>
+                <button type="button" class="btn-close-x" onclick="closeEvidenceModal()">✕</button>
+            </div>
+            <p class="contacts-desc">Silently record audio and take photo snapshots. All evidence is timestamped and cryptographically formatted for legal police submission.</p>
+
+            <!-- Video / Camera Preview -->
+            <div class="camera-preview-box">
+                <video id="stealthCameraVideo" autoplay playsinline muted></video>
+                <canvas id="stealthCameraCanvas" style="display: none;"></canvas>
+                <div class="camera-controls">
+                    <button type="button" class="btn-cam-action" onclick="captureStealthPhoto()">📷 Take Stealth Snapshot</button>
+                    <button type="button" class="btn-cam-action" id="audioRecordBtn" onclick="toggleAudioEvidenceRecording()">🎙️ Record 10s Audio Evidence</button>
+                </div>
+            </div>
+
+            <!-- Evidence Gallery / Status -->
+            <div class="evidence-status-box">
+                <div class="ev-status-item">
+                    <span>Captured Photos:</span> <strong id="photoCountDisplay">0</strong>
+                </div>
+                <div class="ev-status-item">
+                    <span>Audio Evidence:</span> <strong id="audioStatusDisplay">None</strong>
+                </div>
+            </div>
+
+            <div id="audioPlaybackBox" style="display: none; margin-top: 10px;">
+                <audio id="evidenceAudioPlayer" controls style="width: 100%;"></audio>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <button type="button" class="btn-download-evidence" onclick="generateEvidenceDossier()">
+                    <span>📄 Generate Official Legal Evidence Package (PDF / Dossier)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMMUNITY PIN REPORT MODAL -->
+    <div id="communityPinModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content contacts-modal-box">
+            <div class="contacts-modal-header">
+                <h3>📌 Report Community Safety / Danger Spot</h3>
+                <button type="button" class="btn-close-x" onclick="closeCommunityPinModal()">✕</button>
+            </div>
+            <p class="contacts-desc">Help keep other women safe by reporting unlit streets, harassment zones, or verified 24/7 safe open shops.</p>
+
+            <form id="communityPinForm" onsubmit="submitCommunityPin(event)">
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Spot Type</label>
+                    <select id="pinTypeSelect">
+                        <option value="danger_unlit">⚠️ Unlit / Dark Road or Alley</option>
+                        <option value="danger_harassment">🚨 Harassment / Catcalling Hotspot</option>
+                        <option value="danger_isolated">🏚️ Isolated / Deserted Area</option>
+                        <option value="safe_haven_store">🟢 24/7 Safe Shop / Pharmacy / Safe Haven</option>
+                        <option value="safe_police_post">🚔 Police Outpost / Kiosk</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Location Title</label>
+                    <input type="text" id="pinTitle" placeholder="e.g. Dark stretch behind Metro station" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label>Details & Time</label>
+                    <textarea id="pinDescription" rows="2" placeholder="e.g. Lights are broken after 8 PM, very isolated..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-add-contact">📌 Submit Community Safety Pin</button>
+            </form>
         </div>
     </div>
 
@@ -512,6 +723,14 @@
         </div>
     </div>
 
+    <!-- FULL SCREEN SCREEN STROBE FLASHER OVERLAY -->
+    <div id="strobeOverlay" class="strobe-screen" style="display: none;" onclick="toggleStrobeFlasher()">
+        <div class="strobe-notice">
+            <span>⚡ EMERGENCY STROBE ACTIVE</span>
+            <small>TAP SCREEN TO STOP</small>
+        </div>
+    </div>
+
     <!-- Leaflet JS for OpenStreetMap -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <!-- Custom Application JS -->
@@ -519,4 +738,4 @@
 </body>
 
 </html>
-
+

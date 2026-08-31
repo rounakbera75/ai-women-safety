@@ -1,4 +1,4 @@
-﻿# Python Virtual Environments
+# Python Virtual Environments
 .venv/
 venv/
 ENV/
@@ -13,6 +13,11 @@ __pycache__/
 # Environment Variables & Secrets
 .env
 .env.local
+
+# Large Binaries & Tunnels
+*.exe
+cloudflared.exe
+PUBLIC_LIVE_LINK.txt
 
 # IDE & OS Metadata
 .vscode/

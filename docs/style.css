@@ -1482,4 +1482,534 @@ body {
     animation: emergency-glow 1.5s infinite alternate;
 }
 
+/* ==========================================================================
+   ADVANCED TELEMETRY HUD & MULTILINGUAL BAR
+   ========================================================================== */
+
+.telemetry-hud {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(15, 23, 42, 0.75);
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hud-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.network-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.network-dot.online {
+    background: #10B981;
+    box-shadow: 0 0 8px #10B981;
+}
+.network-dot.offline {
+    background: #EF4444;
+    box-shadow: 0 0 8px #EF4444;
+}
+
+.lang-selector {
+    display: flex;
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    padding: 2px;
+}
+
+.lang-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.lang-btn.active {
+    background: #3B82F6;
+    color: white;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+/* ==========================================================================
+   MOTION SHAKE / FALL SENSOR & STROBE DEFENSE
+   ========================================================================== */
+
+.act-motion {
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    color: #C4B5FD;
+}
+.act-motion:hover {
+    background: rgba(139, 92, 246, 0.3);
+    border-color: #8B5CF6;
+}
+
+.act-strobe {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #FCD34D;
+}
+.act-strobe:hover {
+    background: rgba(245, 158, 11, 0.3);
+    border-color: #F59E0B;
+}
+
+.act-evidence {
+    background: rgba(6, 182, 212, 0.15);
+    border: 1px solid rgba(6, 182, 212, 0.4);
+    color: #67E8F9;
+}
+.act-evidence:hover {
+    background: rgba(6, 182, 212, 0.3);
+    border-color: #06B6D4;
+}
+
+.motion-sentinel-bar {
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: var(--radius-md);
+    padding: 10px 16px;
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.82rem;
+    color: #DDD6FE;
+}
+
+.motion-dot {
+    width: 10px;
+    height: 10px;
+    background: #8B5CF6;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #8B5CF6;
+    animation: pulse-motion 1.5s infinite;
+}
+
+@keyframes pulse-motion {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+.motion-modal-box {
+    max-width: 380px;
+    text-align: center;
+    padding: 28px;
+    border: 2px solid #EF4444;
+    box-shadow: 0 0 40px rgba(239, 68, 68, 0.6);
+}
+
+.motion-modal-icon {
+    font-size: 3rem;
+    animation: shake-icon 0.6s infinite;
+}
+
+@keyframes shake-icon {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-15deg); }
+    75% { transform: rotate(15deg); }
+}
+
+.motion-countdown-circle {
+    width: 90px;
+    height: 90px;
+    margin: 15px auto;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.2);
+    border: 3px solid #EF4444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #EF4444;
+    font-family: 'JetBrains Mono', monospace;
+    animation: pulse-countdown 1s infinite;
+}
+
+@keyframes pulse-countdown {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+.btn-cancel-motion-sos {
+    width: 100%;
+    background: #10B981;
+    color: white;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+.btn-cancel-motion-sos:hover {
+    background: #059669;
+}
+
+/* Screen Strobe Overlay */
+.strobe-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: strobeFlash 0.12s infinite;
+}
+
+@keyframes strobeFlash {
+    0%, 49% { background-color: #FFFFFF; }
+    50%, 74% { background-color: #EF4444; }
+    75%, 100% { background-color: #2563EB; }
+}
+
+.strobe-notice {
+    background: rgba(0, 0, 0, 0.85);
+    padding: 16px 28px;
+    border-radius: var(--radius-md);
+    border: 2px solid white;
+    text-align: center;
+    color: white;
+    font-weight: 900;
+}
+.strobe-notice small {
+    display: block;
+    margin-top: 4px;
+    color: #F87171;
+    font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   AI SAFETY ASSISTANT & LEGAL CHATBOT
+   ========================================================================== */
+
+.assistant-chat-section {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: var(--radius-md);
+    padding: 16px;
+}
+
+.assistant-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.assistant-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.assistant-title h4 {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #60A5FA;
+}
+.assistant-title small {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+
+.chat-chips-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.chat-chip {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #E2E8F0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.chat-chip:hover {
+    background: #2563EB;
+    color: white;
+    border-color: #3B82F6;
+}
+
+.chat-messages-box {
+    height: 220px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    background: #070B14;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    margin-bottom: 10px;
+}
+
+.chat-msg {
+    display: flex;
+    gap: 8px;
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+.chat-msg.bot {
+    align-self: flex-start;
+}
+
+.chat-msg.user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.msg-avatar {
+    font-size: 1.1rem;
+}
+
+.msg-bubble {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 12px;
+}
+
+.chat-msg.bot .msg-bubble {
+    background: #1E293B;
+    color: #F1F5F9;
+    border-top-left-radius: 2px;
+}
+
+.chat-msg.user .msg-bubble {
+    background: #2563EB;
+    color: white;
+    border-top-right-radius: 2px;
+}
+
+.chat-input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.chat-input-row input {
+    flex: 1;
+    background: #1E293B;
+    border: 1px solid var(--border-color);
+    color: white;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+}
+
+.btn-chat-send {
+    background: #3B82F6;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+}
+.btn-chat-send:hover { background: #2563EB; }
+
+/* Tactical Directives */
+.ai-action-tips-box {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-top: 15px;
+}
+.ai-action-tips-box h4 {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #38BDF8;
+    margin-bottom: 8px;
+}
+.tips-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.tips-list li {
+    font-size: 0.8rem;
+    color: #CBD5E1;
+    position: relative;
+    padding-left: 18px;
+}
+.tips-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #10B981;
+    font-weight: 800;
+}
+
+/* ==========================================================================
+   STEALTH EVIDENCE LOCKER MODAL
+   ========================================================================== */
+
+.evidence-modal-box {
+    max-width: 500px;
+    padding: 24px;
+}
+
+.camera-preview-box {
+    position: relative;
+    background: #000;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    height: 240px;
+    margin-bottom: 12px;
+}
+
+#stealthCameraVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-controls {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 10px;
+}
+
+.btn-cam-action {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.btn-cam-action:hover {
+    background: #2563EB;
+}
+
+.evidence-status-box {
+    display: flex;
+    justify-content: space-around;
+    background: #070B14;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+.evidence-status-box strong { color: #38BDF8; }
+
+.btn-download-evidence {
+    width: 100%;
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+    border: 1px solid #7DD3FC;
+    color: white;
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+.btn-download-evidence:hover { transform: translateY(-1px); }
+
+/* Community Pin Report Button */
+.btn-report-pin {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #FCD34D;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.btn-report-pin:hover {
+    background: rgba(245, 158, 11, 0.3);
+    border-color: #F59E0B;
+}
+
+/* Disguise Call Studio Header */
+.fake-caller-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(30, 41, 59, 0.7);
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    margin-bottom: 20px;
+}
+.fake-caller-selector select {
+    background: transparent;
+    border: none;
+    color: #38BDF8;
+    font-weight: 700;
+    font-size: 0.8rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.fake-speech-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #38BDF8;
+    font-size: 0.82rem;
+    margin-top: 15px;
+}
+
+.speech-wave {
+    width: 4px;
+    height: 16px;
+    background: #38BDF8;
+    border-radius: 2px;
+    animation: speech-wave-anim 0.8s infinite ease-in-out alternate;
+}
+.speech-wave:nth-child(2) { animation-delay: 0.2s; height: 24px; }
+.speech-wave:nth-child(3) { animation-delay: 0.4s; height: 12px; }
+
+@keyframes speech-wave-anim {
+    0% { transform: scaleY(0.4); }
+    100% { transform: scaleY(1.2); }
+}
+
+
 

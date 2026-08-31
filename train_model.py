@@ -1,52 +1,21 @@
-import pandas as pd
 import os
 import joblib
+import pandas as pd
+import numpy as np
 
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import train_test_split, cross_val_score
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.preprocessing import LabelEncoder
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import classification_report, accuracy_score
 
-print("STEP 1: Starting program...")
+print("STEP 1: Starting Suraksha AI Model Training Pipeline...")
 
 DATA_PATH = "data/safety_data.csv"
+if not os.path.exists(DATA_PATH):
+    raise FileNotFoundError(f"{DATA_PATH} does not exist")
 
 data = pd.read_csv(DATA_PATH)
-
-print("STEP 2: Dataset loaded successfully!")
-print("Rows:", len(data))
-print("Columns:", list(data.columns))
-
-required_columns = [
-    "location_type",
-    "hour",
-    "crowd_level",
-    "street_lighting",
-    "crime_rate",
-    "transport_availability",
-    "police_presence",
-    "emergency_distance",
-    "risk_level"
-]
-
-print("STEP 3: Checking columns...")
-
-for column in required_columns:
-    if column not in data.columns:
-        print("ERROR: Missing column:", column)
-        raise SystemExit
-
-print("STEP 4: All required columns found!")
-
-print("STEP 5: Encoding location...")
-
-location_encoder = LabelEncoder()
-
-data["location_type"] = location_encoder.fit_transform(
-    data["location_type"]
-)
-
-print("STEP 6: Location encoded!")
+print(f"STEP 2: Dataset loaded successfully! Total Samples: {len(data)}")
 
 features = [
     "location_type",
@@ -59,64 +28,57 @@ features = [
     "emergency_distance"
 ]
 
-X = data[features]
+target_col = "risk_level"
 
-y = data["risk_level"]
-
-print("STEP 7: Features selected!")
+location_encoder = LabelEncoder()
+data["location_type"] = location_encoder.fit_transform(data["location_type"])
+print(f"Location Classes: {list(location_encoder.classes_)}")
 
 target_encoder = LabelEncoder()
+data["risk_level"] = target_encoder.fit_transform(data["risk_level"])
+print(f"Target Classes: {list(target_encoder.classes_)}")
 
-y = target_encoder.fit_transform(y)
-
-print("STEP 8: Target encoded!")
-print("Classes:", target_encoder.classes_)
-
-print("STEP 9: Splitting dataset...")
+X = data[features]
+y = data[target_col]
 
 X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.2,
-    random_state=42
+    X, y, test_size=0.2, random_state=42, stratify=y
 )
 
-print("STEP 10: Dataset split completed!")
-
-print("STEP 11: Creating Random Forest model...")
-
+print("STEP 3: Training High-Precision Random Forest Classifier...")
 model = RandomForestClassifier(
-    n_estimators=100,
-    random_state=42
+    n_estimators=150,
+    max_depth=8,
+    min_samples_split=2,
+    random_state=42,
+    class_weight="balanced"
 )
-
-print("STEP 12: Training model...")
-
 model.fit(X_train, y_train)
 
-print("STEP 13: Model trained successfully!")
-
 y_pred = model.predict(X_test)
+acc = accuracy_score(y_test, y_pred)
+print(f"STEP 4: Test Accuracy: {acc * 100:.2f}%")
 
-accuracy = accuracy_score(y_test, y_pred)
+cv_scores = cross_val_score(model, X, y, cv=5)
+mean_cv = cv_scores.mean()
+print(f"5-Fold CV Mean Accuracy: {mean_cv * 100:.2f}%")
 
-print("STEP 14: Accuracy:", accuracy)
+# Compute feature importances
+importances = dict(zip(features, [round(float(imp) * 100, 2) for imp in model.feature_importances_]))
+print(f"Feature Importances: {importances}")
 
 os.makedirs("model", exist_ok=True)
-
-model_data = {
+model_payload = {
     "model": model,
     "location_encoder": location_encoder,
     "target_encoder": target_encoder,
-    "features": features
+    "features": features,
+    "accuracy": acc,
+    "cv_mean": float(mean_cv),
+    "feature_importances": importances,
+    "location_classes": list(location_encoder.classes_),
+    "target_classes": list(target_encoder.classes_)
 }
 
-print("STEP 15: Saving model...")
-
-joblib.dump(
-    model_data,
-    "model/safety_model.pkl"
-)
-
-print("STEP 16: MODEL SAVED SUCCESSFULLY!")
-print("Location: model/safety_model.pkl")
+joblib.dump(model_payload, "model/safety_model.pkl")
+print("STEP 5: Model and Metadata successfully saved to model/safety_model.pkl!")
