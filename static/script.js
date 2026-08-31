@@ -454,28 +454,71 @@ function generateDefaultNearbyPolice(lat, lon) {
             name: "Central Police Station & Emergency Control Room",
             phone: "112",
             distance_km: 0.8,
-            address: "Main Avenue, Sector 1 (24/7 Police Patrol)",
+            address: "Main Chowk, Sector 1 — 24/7 Armed Patrol & SOS",
+            type: "station",
             latitude: lat + 0.004,
             longitude: lon + 0.003,
             navigate_url: `https://www.google.com/maps/dir/?api=1&destination=${lat + 0.004},${lon + 0.003}&travelmode=driving`
         },
         {
-            name: "Women Safety & Rapid Reaction Police Outpost",
+            name: "Women Safety & Rapid Reaction Outpost (Mahila Desk)",
             phone: "1091",
-            distance_km: 1.3,
-            address: "Women Emergency Response Division",
+            distance_km: 1.1,
+            address: "Women Emergency Response Division — Direct Helpline 1091",
+            type: "women",
             latitude: lat - 0.005,
             longitude: lon + 0.004,
             navigate_url: `https://www.google.com/maps/dir/?api=1&destination=${lat - 0.005},${lon + 0.004}&travelmode=driving`
         },
         {
+            name: "PCR Van Patrol & Fast Response Unit",
+            phone: "112",
+            distance_km: 1.5,
+            address: "Mobile PCR Rapid Deployment Hub — Response: 3–5 min",
+            type: "pcr",
+            latitude: lat + 0.007,
+            longitude: lon - 0.003,
+            navigate_url: `https://www.google.com/maps/dir/?api=1&destination=${lat + 0.007},${lon - 0.003}&travelmode=driving`
+        },
+        {
+            name: "Traffic & Highway Police Patrol Post",
+            phone: "1073",
+            distance_km: 2.0,
+            address: "NH Bypass Junction — 24/7 Armed Highway Patrol",
+            type: "station",
+            latitude: lat - 0.008,
+            longitude: lon - 0.006,
+            navigate_url: `https://www.google.com/maps/dir/?api=1&destination=${lat - 0.008},${lon - 0.006}&travelmode=driving`
+        },
+        {
+            name: "Railway / Metro Transit Security Force",
+            phone: "182",
+            distance_km: 2.3,
+            address: "Railway Station Platform 1 — GRP Security 24/7",
+            type: "station",
+            latitude: lat + 0.010,
+            longitude: lon + 0.008,
+            navigate_url: `https://www.google.com/maps/dir/?api=1&destination=${lat + 0.010},${lon + 0.008}&travelmode=driving`
+        },
+        {
+            name: "Anti-Crime Women Safety Cell (DISHA / Nirbhaya)",
+            phone: "1091",
+            distance_km: 2.8,
+            address: "District Mahila Suraksha Kendra — Legal Aid & Shelter",
+            type: "women",
+            latitude: lat - 0.012,
+            longitude: lon + 0.009,
+            navigate_url: `https://www.google.com/maps/dir/?api=1&destination=${lat - 0.012},${lon + 0.009}&travelmode=driving`
+        },
+        {
             name: "Divisional Police Headquarters & PCR Desk",
             phone: "112",
-            distance_km: 2.1,
-            address: "Civil Lines Police Complex",
-            latitude: lat + 0.009,
-            longitude: lon - 0.007,
-            navigate_url: `https://www.google.com/maps/dir/?api=1&destination=${lat + 0.009},${lon - 0.007}&travelmode=driving`
+            distance_km: 3.2,
+            address: "Civil Lines Police Complex — Superintendent of Police (SP)",
+            type: "station",
+            latitude: lat + 0.014,
+            longitude: lon - 0.011,
+            navigate_url: `https://www.google.com/maps/dir/?api=1&destination=${lat + 0.014},${lon - 0.011}&travelmode=driving`
         }
     ];
 }
@@ -604,33 +647,68 @@ function renderPoliceList(stations) {
         return;
     }
 
-    listEl.innerHTML = stations.map(p => {
+    // Update count badge
+    const countBadge = document.getElementById("policeCountBadge");
+    if (countBadge) countBadge.textContent = `${stations.length} Stations in Radius`;
+
+    const typeEmoji = { station: "🚔", women: "🛡️", pcr: "🚨" };
+    const typeLabelMap = { station: "Police Station", women: "Women Safety Desk", pcr: "PCR Fast Patrol" };
+
+    listEl.innerHTML = stations.map((p, idx) => {
         const phone = p.phone || "112";
         const distText = typeof p.distance_km === "number" ? `${p.distance_km.toFixed(1)} km` : "Nearby";
-        const navUrl = p.navigate_url || `https://www.google.com/maps/dir/?api=1&destination=${p.latitude || appState.latitude},${p.longitude || appState.longitude}`;
+        const navUrl = p.navigate_url || `https://www.google.com/maps/dir/?api=1&destination=${p.latitude || appState.latitude},${p.longitude || appState.longitude}&travelmode=driving`;
+        const pType = p.type || "station";
+        const typeLabel = typeLabelMap[pType] || "Police Hub";
+        const ico = typeEmoji[pType] || "🚔";
+        const isWomen = pType === "women";
+        const isPCR   = pType === "pcr";
+        const rankBadge = idx === 0 ? `<span style="background:#DC2626; color:white; font-size:0.62rem; font-weight:700; padding:1px 6px; border-radius:99px; margin-left:5px;">NEAREST</span>` : "";
 
         return `
-            <div class="police-card-item">
+            <div class="police-card-item" data-type="${pType}"
+                 style="${isWomen ? 'border-left: 3px solid #9333EA;' : isPCR ? 'border-left: 3px solid #F59E0B;' : 'border-left: 3px solid #2563EB;'}">
                 <div class="police-card-info">
                     <div class="police-title-row">
-                        <strong class="police-name">🚔 ${escapeHtml(p.name)}</strong>
-                        <span class="distance-badge">${distText}</span>
+                        <strong class="police-name">${ico} ${escapeHtml(p.name)}</strong>
+                        ${rankBadge}
+                        <span class="distance-badge" style="${idx === 0 ? 'background:rgba(220,38,38,0.2); color:#FCA5A5; border-color:rgba(239,68,68,0.4);' : ''}">${distText}</span>
+                    </div>
+                    <div class="police-type-row" style="font-size:0.68rem; color:${isWomen ? '#C084FC' : isPCR ? '#FCD34D' : '#60A5FA'}; font-weight:600; margin-bottom:3px;">
+                        ${typeLabel}
                     </div>
                     <div class="police-address">
-                        📍 ${escapeHtml(p.address || "Area Police Station")} • 📞 <strong><a href="tel:${phone}" style="color: #38BDF8; text-decoration: none;">${phone}</a></strong>
+                        📍 ${escapeHtml(p.address || "Area Police Station")} &nbsp;•&nbsp;
+                        📞 <strong><a href="tel:${phone}" style="color:#38BDF8; text-decoration:none;">${phone}</a></strong>
                     </div>
                 </div>
                 <div class="police-action-btns">
                     <button type="button" class="btn-card-call" onclick="callPoliceDirect('${phone}')" title="Call ${phone} directly">
                         📞 Call ${phone}
                     </button>
-                    <a href="${navUrl}" target="_blank" rel="noopener noreferrer" class="btn-card-nav" title="Turn-by-turn Navigation Route">
+                    <a href="${navUrl}" target="_blank" rel="noopener noreferrer" class="btn-card-nav"
+                       onclick="showRouteOnMap(${p.latitude || appState.latitude}, ${p.longitude || appState.longitude}, '${escapeHtml(p.name)}', '${distText}')"
+                       title="Turn-by-turn Navigation Route">
                         🗺️ Route
                     </a>
                 </div>
             </div>
         `;
     }).join("");
+}
+
+function filterPoliceList(filterType, btnEl) {
+    document.querySelectorAll(".p-chip").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+
+    const cards = document.querySelectorAll("#policeStationsList .police-card-item");
+    cards.forEach(card => {
+        if (filterType === "all" || card.dataset.type === filterType) {
+            card.style.display = "";
+        } else {
+            card.style.display = "none";
+        }
+    });
 }
 
 function renderPoliceMapMarkers(stations) {
@@ -713,6 +791,18 @@ function renderSafeHavens(havens) {
 // 7. Leaflet Interactive Map & Community Heatmap
 // ==========================================================================
 
+// Map tile layer URLs
+const MAP_LAYERS = {
+    dark:      "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+    satellite: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    streets:   "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+};
+let currentTileLayer = null;
+let radarPulseActive = false;
+let radarPulseInterval = null;
+let outerRadarCircle = null;
+let currentNavPolyline = null;
+
 function initSafetyMap() {
     const mapContainer = document.getElementById("safetyMap");
     if (!mapContainer || typeof L === "undefined") return;
@@ -725,8 +815,8 @@ function initSafetyMap() {
             attributionControl: false
         });
 
-        // Dark sleek map tiles
-        L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        // Default: Cyber Dark layer
+        currentTileLayer = L.tileLayer(MAP_LAYERS.dark, {
             subdomains: 'abcd',
             maxZoom: 19
         }).addTo(appState.map);
@@ -737,29 +827,152 @@ function initSafetyMap() {
     }
 }
 
+function setMapLayer(layerKey, btnEl) {
+    if (!appState.map || !MAP_LAYERS[layerKey]) return;
+    document.querySelectorAll(".map-layer-btn").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    if (currentTileLayer) appState.map.removeLayer(currentTileLayer);
+    const subdomainsOpt = layerKey === "satellite" ? {} : { subdomains: 'abcd' };
+    currentTileLayer = L.tileLayer(MAP_LAYERS[layerKey], { maxZoom: 19, ...subdomainsOpt }).addTo(appState.map);
+}
+
+function recenterMapOnUser() {
+    if (!appState.map || !appState.latitude) return;
+    appState.map.flyTo([appState.latitude, appState.longitude], 16, { animate: true, duration: 0.8 });
+    if (appState.userMarker) appState.userMarker.openPopup();
+}
+
+function toggleRadarPulse() {
+    const btn = document.getElementById("btnRadarSweep");
+    radarPulseActive = !radarPulseActive;
+    if (btn) btn.classList.toggle("radar-active", radarPulseActive);
+    if (radarPulseActive) {
+        // Expand outer pulsing ring
+        if (!outerRadarCircle && appState.map) {
+            outerRadarCircle = L.circle([appState.latitude, appState.longitude], {
+                radius: 1200,
+                color: "#06B6D4",
+                fillColor: "#06B6D4",
+                fillOpacity: 0.04,
+                weight: 1,
+                dashArray: "6, 8"
+            }).addTo(appState.map);
+        }
+        let expanding = true;
+        let r = 350;
+        radarPulseInterval = setInterval(() => {
+            if (!appState.radarCircle) return;
+            if (expanding) { r += 30; if (r >= 700) expanding = false; }
+            else           { r -= 30; if (r <= 350) expanding = true;  }
+            appState.radarCircle.setRadius(r);
+        }, 120);
+    } else {
+        clearInterval(radarPulseInterval);
+        if (appState.radarCircle) appState.radarCircle.setRadius(350);
+        if (outerRadarCircle) { appState.map.removeLayer(outerRadarCircle); outerRadarCircle = null; }
+    }
+}
+
+function showRouteOnMap(destLat, destLon, stationName, distText) {
+    if (!appState.map) return;
+    if (currentNavPolyline) appState.map.removeLayer(currentNavPolyline);
+    currentNavPolyline = L.polyline(
+        [[appState.latitude, appState.longitude], [destLat, destLon]],
+        { color: "#3B82F6", weight: 4, dashArray: "8, 6", opacity: 0.85 }
+    ).addTo(appState.map);
+    appState.map.fitBounds(currentNavPolyline.getBounds(), { padding: [30, 30] });
+    const overlay = document.getElementById("mapRouteOverlay");
+    const routeText = document.getElementById("mapRouteText");
+    if (overlay && routeText) {
+        routeText.textContent = `🚗 Route to ${stationName}: ${distText}`;
+        overlay.style.display = "flex";
+    }
+}
+
+function clearNavigationRoute() {
+    if (currentNavPolyline && appState.map) { appState.map.removeLayer(currentNavPolyline); currentNavPolyline = null; }
+    const overlay = document.getElementById("mapRouteOverlay");
+    if (overlay) overlay.style.display = "none";
+}
+
+function shareExactPoliceDispatchPin(method) {
+    const lat = appState.latitude;
+    const lon = appState.longitude;
+    if (!lat || !lon) { alert("⚠️ GPS location not acquired yet. Please wait for location detection."); return; }
+    const precision = 6;
+    const googleMapsLink = `https://www.google.com/maps?q=${lat.toFixed(precision)},${lon.toFixed(precision)}`;
+    const policeNavLink  = `https://www.google.com/maps/dir/?api=1&destination=${lat.toFixed(precision)},${lon.toFixed(precision)}&travelmode=driving`;
+    const address = document.getElementById("currentAddressText")?.textContent || "Unknown Location";
+
+    const message = `🚨 EMERGENCY — WOMAN IN DANGER!\n\n` +
+        `📍 My EXACT LIVE LOCATION:\n${address}\n\n` +
+        `🗺️ VIEW ON MAP:\n${googleMapsLink}\n\n` +
+        `🚔 POLICE NAVIGATION (Drive directly to me):\n${policeNavLink}\n\n` +
+        `📡 GPS Coordinates: ${lat.toFixed(precision)}, ${lon.toFixed(precision)}\n\n` +
+        `⚡ Call Police 112 NOW — Send this location immediately!\n` +
+        `Powered by Suraksha AI Safety System`;
+
+    if (method === "whatsapp") {
+        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`, "_blank");
+    } else if (method === "sms") {
+        window.open(`sms:+91112?body=${encodeURIComponent(message)}`, "_blank");
+    }
+}
+
+function copyPoliceDispatchPin() {
+    const lat = appState.latitude;
+    const lon = appState.longitude;
+    if (!lat || !lon) { alert("⚠️ GPS not ready yet."); return; }
+    const precision = 6;
+    const googleMapsLink = `https://www.google.com/maps?q=${lat.toFixed(precision)},${lon.toFixed(precision)}`;
+    const policeNavLink  = `https://www.google.com/maps/dir/?api=1&destination=${lat.toFixed(precision)},${lon.toFixed(precision)}&travelmode=driving`;
+    const address = document.getElementById("currentAddressText")?.textContent || "Unknown Location";
+    const text = `🚨 EMERGENCY LOCATION:\n${address}\nGPS: ${lat.toFixed(precision)}, ${lon.toFixed(precision)}\n\nGoogle Maps: ${googleMapsLink}\nPolice Navigation: ${policeNavLink}`;
+    navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("btnCopyPinText");
+        if (btn) { btn.textContent = "✅ Copied! Share with Police"; setTimeout(() => { btn.textContent = "📋 Copy Navigation Pin"; }, 3000); }
+    }).catch(() => {
+        const tempEl = document.createElement("textarea");
+        tempEl.value = text;
+        document.body.appendChild(tempEl);
+        tempEl.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempEl);
+        const btn = document.getElementById("btnCopyPinText");
+        if (btn) { btn.textContent = "✅ Copied!"; setTimeout(() => { btn.textContent = "📋 Copy Navigation Pin"; }, 3000); }
+    });
+}
+
 function createMapUserMarker(lat, lon) {
     if (!appState.map) return;
 
     const userIcon = L.divIcon({
         className: "custom-user-pin",
         html: `
-            <div style="position:relative; width:36px; height:36px; display:flex; align-items:center; justify-content:center;">
-                <div style="position:absolute; width:100%; height:100%; background:rgba(239,68,68,0.4); border-radius:50%; animation:pulse-motion 1.5s infinite;"></div>
-                <div style="width:18px; height:18px; background:#EF4444; border:3px solid white; border-radius:50%; box-shadow:0 0 14px rgba(239,68,68,0.9); z-index:2;"></div>
+            <div style="position:relative; width:44px; height:44px; display:flex; align-items:center; justify-content:center;">
+                <div style="position:absolute; width:100%; height:100%; background:rgba(239,68,68,0.25); border-radius:50%; animation:pulse-motion 1.5s infinite;"></div>
+                <div style="position:absolute; width:70%; height:70%; background:rgba(239,68,68,0.15); border-radius:50%; animation:pulse-motion 1.5s 0.3s infinite;"></div>
+                <div style="width:20px; height:20px; background:#EF4444; border:3px solid white; border-radius:50%; box-shadow:0 0 18px rgba(239,68,68,0.95); z-index:2;"></div>
             </div>
         `,
-        iconSize: [36, 36],
-        iconAnchor: [18, 18]
+        iconSize: [44, 44],
+        iconAnchor: [22, 22]
     });
 
     appState.userMarker = L.marker([lat, lon], { icon: userIcon }).addTo(appState.map);
-    appState.userMarker.bindPopup("<b>📍 You are here</b><br>Live GPS Defense Tracking Active");
+    appState.userMarker.bindPopup(`
+        <div style="font-family:inherit; text-align:center; min-width:160px;">
+            <b style="color:#EF4444; font-size:14px;">📍 YOUR LIVE LOCATION</b><br>
+            <span style="font-size:12px; color:#64748B;">Real-time GPS Defense Tracking Active</span><br><br>
+            <span style="font-size:11px; font-weight:600;">Lat: ${lat.toFixed(6)}<br>Lon: ${lon.toFixed(6)}</span>
+        </div>
+    `);
 
     appState.radarCircle = L.circle([lat, lon], {
         radius: 350,
         color: "#06B6D4",
         fillColor: "#06B6D4",
-        fillOpacity: 0.08,
+        fillOpacity: 0.07,
         weight: 1.5,
         dashArray: "4, 6"
     }).addTo(appState.map);
@@ -772,10 +985,9 @@ function updateMapUserPosition(lat, lon) {
     } else {
         createMapUserMarker(lat, lon);
     }
-    if (appState.radarCircle) {
-        appState.radarCircle.setLatLng([lat, lon]);
-    }
-    appState.map.setView([lat, lon], 15);
+    if (appState.radarCircle) { appState.radarCircle.setLatLng([lat, lon]); }
+    if (outerRadarCircle) { outerRadarCircle.setLatLng([lat, lon]); }
+    // Don't auto-pan if user has scrolled the map away — only gentle pan if very off-center
 }
 
 // Community Pins

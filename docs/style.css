@@ -567,16 +567,192 @@ body {
     color: #E2E8F0;
 }
 
+/* ==========================================================================
+   Premium Map Controls & Layer Switcher
+   ========================================================================== */
+
+.map-controls-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+.map-layer-selector { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.map-layer-btn {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.map-layer-btn:hover { background: #1E3A5F; color: #fff; border-color: #3B82F6; }
+.map-layer-btn.active {
+    background: linear-gradient(135deg, #1E40AF, #3B82F6);
+    color: white; border-color: #60A5FA;
+    box-shadow: 0 0 8px rgba(59,130,246,0.4);
+}
+
+.map-action-btns { display: flex; gap: 4px; }
+
+.map-tool-btn {
+    background: rgba(239,68,68,0.15);
+    border: 1px solid rgba(239,68,68,0.3);
+    color: #F87171;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.map-tool-btn:hover { background: rgba(239,68,68,0.3); border-color: #EF4444; box-shadow: 0 0 8px rgba(239,68,68,0.3); }
+.map-tool-btn.radar-active {
+    background: rgba(6,182,212,0.2);
+    border-color: #06B6D4;
+    color: #22D3EE;
+    animation: radar-glow 1s ease-in-out infinite alternate;
+}
+@keyframes radar-glow {
+    from { box-shadow: 0 0 6px rgba(6,182,212,0.3); }
+    to   { box-shadow: 0 0 18px rgba(6,182,212,0.8); }
+}
+
+.map-wrapper-relative { position: relative; margin-bottom: 14px; }
+
 .safety-map-container {
-    height: 240px;
+    height: 340px;
     width: 100%;
     border-radius: var(--radius-md);
-    border: 1px solid var(--border-color);
+    border: 1px solid rgba(59,130,246,0.3);
     overflow: hidden;
-    margin-bottom: 18px;
-    background: #1e293b;
-    z-index: 10;
+    background: #0D1B2A;
+    box-shadow: 0 0 20px rgba(6,182,212,0.12), inset 0 0 40px rgba(0,0,0,0.5);
 }
+
+.map-route-badge {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(30,41,59,0.95);
+    border: 1px solid rgba(59,130,246,0.5);
+    border-radius: var(--radius-full);
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #38BDF8;
+    backdrop-filter: blur(8px);
+    z-index: 500;
+    white-space: nowrap;
+}
+.btn-clear-route {
+    background: none; border: none;
+    color: var(--text-muted); font-size: 0.85rem; cursor: pointer;
+}
+
+/* Police Dispatch Beacon Box */
+.police-dispatch-beacon-box {
+    background: linear-gradient(135deg, rgba(220,38,38,0.12), rgba(15,23,42,0.8));
+    border: 1px solid rgba(239,68,68,0.35);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 14px;
+}
+.beacon-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.beacon-icon { font-size: 1.5rem; animation: pulse-motion 1.5s infinite; flex-shrink: 0; }
+.beacon-header strong {
+    font-size: 0.83rem;
+    font-weight: 800;
+    color: #FCA5A5;
+    display: block;
+    margin-bottom: 3px;
+    letter-spacing: 0.3px;
+}
+.beacon-header p { font-size: 0.73rem; color: var(--text-secondary); line-height: 1.45; margin: 0; }
+
+.beacon-actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.btn-dispatch-wa {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #16A34A, #22C55E);
+    border: none; color: white;
+    font-family: inherit; font-size: 0.8rem; font-weight: 700;
+    padding: 10px 14px; border-radius: var(--radius-sm);
+    cursor: pointer; transition: all 0.15s ease;
+    box-shadow: 0 0 14px rgba(34,197,94,0.3);
+}
+.btn-dispatch-wa:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+.btn-dispatch-sms {
+    background: rgba(59,130,246,0.18);
+    border: 1px solid rgba(59,130,246,0.4);
+    color: #60A5FA;
+    font-family: inherit; font-size: 0.78rem; font-weight: 700;
+    padding: 8px 10px; border-radius: var(--radius-sm); cursor: pointer;
+    transition: all 0.15s ease;
+}
+.btn-dispatch-sms:hover { background: rgba(59,130,246,0.3); border-color: #3B82F6; }
+
+.btn-dispatch-copy {
+    background: rgba(100,116,139,0.2);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-family: inherit; font-size: 0.78rem; font-weight: 700;
+    padding: 8px 10px; border-radius: var(--radius-sm); cursor: pointer;
+    transition: all 0.15s ease;
+}
+.btn-dispatch-copy:hover { background: rgba(100,116,139,0.4); color: var(--text-primary); }
+
+/* Police Section Header & Filter Chips */
+.police-section-header {
+    display: flex; align-items: center;
+    justify-content: space-between; margin-bottom: 8px;
+}
+.police-section-header h4 { font-size: 0.9rem; font-weight: 700; color: #E2E8F0; margin: 0; }
+
+.badge-police-count {
+    background: rgba(37,99,235,0.2);
+    border: 1px solid rgba(59,130,246,0.4);
+    color: #60A5FA;
+    font-size: 0.7rem; font-weight: 700;
+    padding: 2px 8px; border-radius: var(--radius-full);
+    white-space: nowrap;
+}
+
+.police-filter-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+
+.p-chip {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-family: inherit; font-size: 0.7rem; font-weight: 600;
+    padding: 4px 10px; border-radius: var(--radius-full);
+    cursor: pointer; transition: all 0.15s ease;
+}
+.p-chip:hover { background: #1E3A5F; color: #fff; border-color: #3B82F6; }
+.p-chip.active { background: rgba(37,99,235,0.25); border-color: #3B82F6; color: #60A5FA; }
 
 /* ==========================================================================
    Safe Havens Directory & Police Stations

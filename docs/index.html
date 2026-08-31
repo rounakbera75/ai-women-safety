@@ -259,14 +259,14 @@
         <!-- MAIN 2-COLUMN INTELLIGENCE GRID -->
         <div class="grid-container">
 
-            <!-- LEFT COLUMN: Live Location, Safe Havens & Leaflet Map -->
+            <!-- LEFT COLUMN: Live Location, Safe Havens & Premium Leaflet Map -->
             <div class="card location-map-card">
                 <div class="card-header">
                     <div class="header-left">
-                        <h3>📍 Live GPS Radar & Safe Havens</h3>
+                        <h3>📍 Live GPS Radar & Police Sentinel Hubs</h3>
                         <span id="gpsStatusBadge" class="status-pill status-loading">Acquiring GPS...</span>
                     </div>
-                    <div style="display: flex; gap: 8px;">
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                         <button type="button" class="btn-report-pin" onclick="openCommunityPinModal()">📌 Pin Danger / Safe Spot</button>
                         <button type="button" class="btn-icon-refresh" onclick="detectUserLocation(true)" title="Refresh Location">🔄 Update GPS</button>
                     </div>
@@ -290,27 +290,80 @@
                     </div>
                 </div>
 
-                <!-- Leaflet Interactive Map -->
-                <div id="safetyMap" class="safety-map-container"></div>
-
-                <!-- Safe Haven Quick Directory -->
-                <div class="safe-haven-directory-section">
-                    <div class="section-title-row">
-                        <h4>🛡️ Nearest 24/7 Safe Havens (Walkable Safe Zones)</h4>
+                <!-- PREMIUM MAP CONTROLS & RADAR TOOLBAR -->
+                <div class="map-controls-toolbar">
+                    <div class="map-layer-selector">
+                        <button type="button" class="map-layer-btn active" onclick="setMapLayer('dark', this)">🌌 Cyber Dark</button>
+                        <button type="button" class="map-layer-btn" onclick="setMapLayer('satellite', this)">🛰️ Satellite Night</button>
+                        <button type="button" class="map-layer-btn" onclick="setMapLayer('streets', this)">🏙️ Streets</button>
                     </div>
-                    <div id="safeHavensList" class="safe-havens-grid">
-                        <!-- Populated dynamically -->
+                    <div class="map-action-btns">
+                        <button type="button" class="map-tool-btn" onclick="recenterMapOnUser()" title="Snap back to My Exact Location">🎯 My GPS</button>
+                        <button type="button" class="map-tool-btn" onclick="toggleRadarPulse()" id="btnRadarSweep" title="Toggle Animated Radar Sweep">📡 Radar Sweep</button>
+                    </div>
+                </div>
+
+                <!-- Leaflet Interactive Map Container -->
+                <div class="map-wrapper-relative">
+                    <div id="safetyMap" class="safety-map-container"></div>
+                    <div id="mapRouteOverlay" class="map-route-badge" style="display: none;">
+                        <span id="mapRouteText">🚗 Route to Police: 0.8 km • ~2 min ETA</span>
+                        <button type="button" class="btn-clear-route" onclick="clearNavigationRoute()">✕</button>
+                    </div>
+                </div>
+
+                <!-- EXACT POLICE DISPATCH & REAL-TIME ARRIVAL BEACON BOX -->
+                <div class="police-dispatch-beacon-box">
+                    <div class="beacon-header">
+                        <span class="beacon-icon">🚨</span>
+                        <div>
+                            <strong>POLICE DISPATCH & LIVE LOCATION BEACON</strong>
+                            <p>Send an exact turn-by-turn GPS navigation link to Police (112) so officers can drive directly to your real-time spot wherever you are!</p>
+                        </div>
+                    </div>
+                    <div class="beacon-actions-grid">
+                        <button type="button" class="btn-dispatch-wa" onclick="shareExactPoliceDispatchPin('whatsapp')">
+                            <span>💬 Share Exact Live Dispatch Pin (WhatsApp)</span>
+                        </button>
+                        <button type="button" class="btn-dispatch-sms" onclick="shareExactPoliceDispatchPin('sms')">
+                            <span>✉️ SMS GPS Link to Police / Contacts</span>
+                        </button>
+                        <button type="button" class="btn-dispatch-copy" onclick="copyPoliceDispatchPin()">
+                            <span id="btnCopyPinText">📋 Copy Navigation Pin</span>
+                        </button>
                     </div>
                 </div>
 
                 <!-- Nearest Police Stations Section -->
                 <div class="nearest-police-section" style="margin-top: 20px;">
-                    <h4>🚔 Closest Police Stations & Patrol Hubs</h4>
+                    <div class="police-section-header">
+                        <h4>🚔 Nearby Police Stations & Rapid Patrol Sentinel Hubs</h4>
+                        <span class="badge-police-count" id="policeCountBadge">6 Stations in Radius</span>
+                    </div>
+
+                    <!-- Police Filter Chips -->
+                    <div class="police-filter-chips">
+                        <button type="button" class="p-chip active" onclick="filterPoliceList('all', this)">All Hubs</button>
+                        <button type="button" class="p-chip" onclick="filterPoliceList('women', this)">🛡️ Women Desk (1091)</button>
+                        <button type="button" class="p-chip" onclick="filterPoliceList('pcr', this)">🚨 Fast PCR Patrol</button>
+                        <button type="button" class="p-chip" onclick="filterPoliceList('station', this)">🚔 Main Stations</button>
+                    </div>
+
                     <div id="policeStationsList" class="police-list">
                         <div class="loading-spinner-box">
                             <span class="spinner"></span>
-                            <p>Scanning police patrol stations in radius...</p>
+                            <p>Scanning all police patrol stations in vicinity...</p>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Safe Haven Quick Directory -->
+                <div class="safe-haven-directory-section" style="margin-top: 20px;">
+                    <div class="section-title-row">
+                        <h4>🛡️ Nearest 24/7 Safe Havens (Walkable Safe Zones)</h4>
+                    </div>
+                    <div id="safeHavensList" class="safe-havens-grid">
+                        <!-- Populated dynamically -->
                     </div>
                 </div>
             </div>
