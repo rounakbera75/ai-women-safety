@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Assessment Result - Suraksha AI</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Top Emergency Helpline Bar -->
+    <header class="emergency-bar">
+        <div class="emergency-bar-content">
+            <div class="brand">
+                <span class="shield-icon">🛡️</span>
+                <strong>Suraksha AI</strong>
+                <span class="badge-live">LIVE RISK ANALYSIS</span>
+            </div>
+            <div class="helpline-quick-links">
+                <a href="tel:112" class="helpline-btn btn-112">📞 112 Police</a>
+                <a href="tel:1091" class="helpline-btn btn-women">🛡️ 1091 Women Helpline</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        <div class="result-container-enhanced">
+
+            {% if prediction == "HIGH" %}
+                <div class="risk-banner banner-high">
+                    <span class="risk-badge-icon">⚠️</span>
+                    <div class="banner-text">
+                        <h2>HIGH SAFETY RISK DETECTED</h2>
+                        <p>Environmental and situational factors indicate elevated risk. Please stay vigilant and keep emergency SOS ready.</p>
+                    </div>
+                </div>
+            {% elif prediction == "MEDIUM" %}
+                <div class="risk-banner banner-medium">
+                    <span class="risk-badge-icon">🟠</span>
+                    <div class="banner-text">
+                        <h2>MODERATE SAFETY RISK DETECTED</h2>
+                        <p>Caution advised. Stick to busy, well-lit areas and share your live location with trusted contacts.</p>
+                    </div>
+                </div>
+            {% else %}
+                <div class="risk-banner banner-low">
+                    <span class="risk-badge-icon">🟢</span>
+                    <div class="banner-text">
+                        <h2>LOW SAFETY RISK PREDICTED</h2>
+                        <p>Current conditions appear relatively safe. Continue adhering to standard personal safety awareness.</p>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="result-score-card">
+                <div class="score-meta">
+                    <span class="score-label">AI Calculated Risk Index</span>
+                    <div class="score-value {% if prediction == 'HIGH' %}score-high{% elif prediction == 'MEDIUM' %}score-medium{% else %}score-low{% endif %}">
+                        {{ risk_score }}<span class="score-unit">%</span>
+                    </div>
+                    <span class="score-category">
+                        {% if prediction == "HIGH" %}🔴 HIGH RISK{% elif prediction == "MEDIUM" %}🟠 MEDIUM RISK{% else %}🟢 LOW RISK{% endif %}
+                    </span>
+                </div>
+
+                {% if user_address %}
+                <div class="evaluated-location-box">
+                    <span class="lbl">Assessed Location:</span>
+                    <strong>{{ user_address }}</strong>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- ONE-CLICK EMERGENCY SOS ACTION BOX (Specially highlighted if High/Medium risk) -->
+            <div class="result-sos-box">
+                <h3>🚨 Need Immediate Emergency Assistance?</h3>
+                <p>One click connects you to police dispatch, sounds the siren, and alerts your emergency contacts.</p>
+
+                <div class="result-action-buttons">
+                    <a href="tel:112" class="res-btn btn-call-112">
+                        <span>📞 Direct Call 112 Police</span>
+                    </a>
+                    <button type="button" class="res-btn btn-wa-sos" onclick="shareWhatsAppSOS()">
+                        <span>💬 WhatsApp Live SOS Alert</span>
+                    </button>
+                    <button type="button" class="res-btn btn-siren-alarm" onclick="toggleAudioAlarm()">
+                        <span>🔊 Sound Loud Siren</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SAFETY GUIDELINES & ACTIONABLE ADVICE -->
+            <div class="safety-advisory-card">
+                <h3>💡 AI Safety Protocol Recommendations</h3>
+                <ul>
+                    {% if prediction == "HIGH" %}
+                        <li><strong>Avoid Isolated Passages:</strong> Relocate immediately toward crowded, open, and well-lit roads or storefronts.</li>
+                        <li><strong>Live Location Sharing:</strong> Share your real-time tracking link with family or close friends.</li>
+                        <li><strong>Keep Emergency Dial Ready:</strong> Keep finger near the 112 / SOS button on your phone.</li>
+                        <li><strong>Seek Commercial Hubs:</strong> Head towards open 24/7 businesses, metro stations, or police kiosks.</li>
+                    {% elif prediction == "MEDIUM" %}
+                        <li><strong>Maintain Active Awareness:</strong> Avoid looking down at headphones or distractions while walking.</li>
+                        <li><strong>Verify Safe Transport:</strong> Use verified public transit or ride-hailing services with OTP & route tracking.</li>
+                        <li><strong>Stay on Main Roads:</strong> Prefer brightly lit thoroughfares over short-cuts through dark alleys.</li>
+                    {% else %}
+                        <li><strong>Standard Vigilance:</strong> Stay aware of your surroundings and surroundings changes.</li>
+                        <li><strong>Device Charged:</strong> Ensure your phone has sufficient battery and emergency contacts configured.</li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <div class="result-bottom-nav">
+                <a href="/" class="btn-back-home">← Return to Live Radar & Safety Dashboard</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Custom Application JS -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
