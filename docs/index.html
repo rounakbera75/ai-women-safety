@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suraksha AI - Autonomous Women Safety & Instant Police Protection</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- Top Emergency Helpline Bar -->
+    <header class="emergency-bar">
+        <div class="emergency-bar-content">
+            <div class="brand">
+                <span class="shield-icon">🛡️</span>
+                <strong>Suraksha AI</strong>
+                <span class="badge-live">AUTONOMOUS PROTECTION</span>
+            </div>
+            <div class="helpline-quick-links">
+                <!-- 1-Click Real Call Buttons -->
+                <button type="button" class="helpline-btn btn-112" onclick="callPoliceDirect('112')">
+                    <span>📞 REAL CALL 112 (POLICE)</span>
+                </button>
+                <button type="button" class="helpline-btn btn-women" onclick="callPoliceDirect('1091')">
+                    <span>🛡️ 1091 HELPLINE</span>
+                </button>
+                <button type="button" class="btn-contacts-modal" onclick="openContactsModal()">
+                    <span>⚙️ Contacts</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+
+        <!-- ONE-CLICK SOS & REAL POLICE CALL COMMAND CENTER -->
+        <section class="sos-hero-card">
+            <div class="sos-card-header">
+                <div class="sos-alert-tag">⚡ INSTANT EMERGENCY DISPATCH & REAL TELEPHONY</div>
+                <h2>ONE-CLICK EMERGENCY POLICE DISPATCH</h2>
+                <p>One tap initiates a real emergency call to 112 Police, sounds a 110dB siren, and broadcasts live GPS tracking to emergency contacts.</p>
+            </div>
+
+            <!-- Big Glowing SOS Button & Direct Call Center -->
+            <div class="sos-center-action-area">
+                <div class="sos-button-wrapper">
+                    <button type="button" id="sosMainBtn" class="sos-big-button" onclick="triggerEmergencySOS()">
+                        <div class="sos-pulse-ring"></div>
+                        <div class="sos-pulse-ring delay"></div>
+                        <span class="sos-icon">🚨</span>
+                        <span class="sos-text">SOS</span>
+                        <span class="sos-subtext">TAP TO CALL POLICE & ALERT</span>
+                    </button>
+                </div>
+
+                <!-- Primary Real Police Calling Action -->
+                <div class="primary-real-call-box">
+                    <button type="button" class="btn-direct-police-call" onclick="callPoliceDirect('112')">
+                        <span class="btn-call-icon">📞</span>
+                        <div class="btn-call-details">
+                            <strong>DIRECT 1-CLICK CALL TO POLICE (112)</strong>
+                            <small>Immediately dials Central Police Dispatch via mobile network</small>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Smart Active Defense Quick Triggers -->
+            <div class="sos-quick-actions">
+                <!-- Hands-Free Voice Threat Sentinel -->
+                <button type="button" class="quick-act-btn act-voice" id="voiceSentinelBtn" onclick="toggleVoiceSentinel()">
+                    <span class="btn-icon">🎙️</span>
+                    <span id="voiceBtnText">Voice Threat Sentinel: OFF</span>
+                </button>
+
+                <!-- Fake / Disguise Incoming Call Shield -->
+                <button type="button" class="quick-act-btn act-fake-call" onclick="launchFakeDisguiseCall()">
+                    <span class="btn-icon">📱</span>
+                    <span>Fake Incoming Call Shield</span>
+                </button>
+
+                <!-- WhatsApp Live SOS Share -->
+                <button type="button" class="quick-act-btn act-wa" onclick="shareWhatsAppSOS()">
+                    <span class="btn-icon">💬</span>
+                    <span>WhatsApp Live SOS Pin</span>
+                </button>
+
+                <!-- Loud Siren Toggle (Manual sound only when needed) -->
+                <button type="button" class="quick-act-btn act-alarm" id="toggleSirenBtn" onclick="toggleAudioAlarm()">
+                    <span class="btn-icon">🔊</span>
+                    <span id="sirenBtnText">Sound Siren Alarm</span>
+                </button>
+            </div>
+
+            <!-- Voice Sentinel Status Banner (Shows when Voice Sentinel is Active) -->
+            <div id="voiceSentinelBanner" class="voice-sentinel-bar" style="display: none;">
+                <div class="voice-pulse-indicator"></div>
+                <div class="voice-status-text">
+                    <strong>🎙️ AI Voice Sentinel Active:</strong> Listening for keywords (<em>"Help", "Bachao", "Save me", "Police", "Chhoro"</em>) or distress screaming to auto-trigger SOS hands-free!
+                </div>
+            </div>
+        </section>
+
+        <!-- GUARDIAN SAFE JOURNEY COMPANION (AUTO / CAB / SOLO WALK PROTECTION) -->
+        <section class="card journey-companion-card" style="margin-top: 25px;">
+            <div class="card-header">
+                <div class="header-left">
+                    <span style="font-size: 1.5rem;">🛺</span>
+                    <div>
+                        <h3>Guardian Safe Journey Companion (লাইভ জার্নি ও ট্র্যাকিং মোড)</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 0;">Auto Ride, Cab, Solo Night Walk or Bus Safety with Automatic Emergency Dead-Man's Switch</p>
+                    </div>
+                </div>
+                <span id="journeyStatusBadge" class="status-pill status-loading">Inactive</span>
+            </div>
+
+            <!-- Pre-Journey Setup Form -->
+            <div id="journeySetupPanel">
+                <div class="form-row" style="margin-bottom: 12px;">
+                    <div class="form-group">
+                        <label>🚗 Travel Mode</label>
+                        <select id="journeyModeSelect">
+                            <option value="🛺 Auto Rickshaw Ride">🛺 Auto Rickshaw Ride</option>
+                            <option value="🚕 Cab / Taxi (Uber/Ola/InDrive)">🚕 Cab / Taxi (Uber/Ola)</option>
+                            <option value="🚶‍♀️ Solo Night Walk">🚶‍♀️ Solo Night Walk</option>
+                            <option value="🚌 Public Bus / Transit">🚌 Public Bus / Transit</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>📝 Vehicle No. / Driver / Note</label>
+                        <input type="text" id="journeyVehicleNote" placeholder="e.g. Auto WB-02-1234 / Yellow Cab" value="Auto / Cab Ride">
+                    </div>
+                </div>
+
+                <div class="form-row" style="margin-bottom: 15px;">
+                    <div class="form-group">
+                        <label>🏁 Destination</label>
+                        <input type="text" id="journeyDestination" placeholder="e.g. Home / Hostel / Metro Station" value="Home">
+                    </div>
+                    <div class="form-group">
+                        <label>⏱️ Estimated Journey Time (Safe Timer)</label>
+                        <select id="journeyDurationSelect">
+                            <option value="10">10 Minutes</option>
+                            <option value="15">15 Minutes</option>
+                            <option value="20" selected>20 Minutes</option>
+                            <option value="30">30 Minutes</option>
+                            <option value="45">45 Minutes</option>
+                            <option value="60">60 Minutes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="journey-action-row">
+                    <button type="button" class="btn-start-journey" onclick="startGuardianJourney()">
+                        <span>🟢 Start Safe Journey & Share WhatsApp Tracking (ট্র্যাকিং শুরু করুন)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Journey Live HUD (Shown during journey) -->
+            <div id="journeyActivePanel" style="display: none;">
+                <div class="journey-hud-box">
+                    <div class="journey-hud-meta">
+                        <div class="journey-pulse-dot"></div>
+                        <div>
+                            <strong id="activeJourneyTitle" style="color: #38BDF8; font-size: 1.05rem;">🛺 Auto Ride in Progress</strong>
+                            <p id="activeJourneySubtitle" style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px;">Tracking live coordinates to: Home</p>
+                        </div>
+                    </div>
+
+                    <!-- Countdown Timer -->
+                    <div class="journey-timer-box">
+                        <span class="timer-label">SAFE CHECK-IN DEADLINE:</span>
+                        <div id="journeyCountdownDisplay" class="countdown-digits">20:00</div>
+                        <small class="timer-subtext">⚠️ If you don't check in safe before 00:00, SOS & Police (112) call will trigger automatically!</small>
+                    </div>
+
+                    <!-- Journey Quick Actions -->
+                    <div class="journey-active-buttons">
+                        <button type="button" class="btn-journey-safe" onclick="checkinSafeArrival()">
+                            <span>✅ I REACHED SAFELY (নিরাপদে পৌঁছেছি)</span>
+                        </button>
+                        <button type="button" class="btn-journey-share-update" onclick="shareWhatsAppJourneyUpdate()">
+                            <span>📲 Share Live WhatsApp Location Update</span>
+                        </button>
+                        <button type="button" class="btn-journey-emergency" onclick="triggerEmergencySOS()">
+                            <span>🚨 IN DANGER! TRIGGER SOS NOW</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN 2-COLUMN INTELLIGENCE GRID -->
+        <div class="grid-container">
+
+            <!-- LEFT COLUMN: Live Location, Safe Havens & Leaflet Map -->
+            <div class="card location-map-card">
+                <div class="card-header">
+                    <div class="header-left">
+                        <h3>📍 Live GPS Radar & Safe Havens</h3>
+                        <span id="gpsStatusBadge" class="status-pill status-loading">Acquiring GPS...</span>
+                    </div>
+                    <button type="button" class="btn-icon-refresh" onclick="detectUserLocation(true)" title="Refresh Location">🔄 Update GPS</button>
+                </div>
+
+                <div class="location-details-box">
+                    <div class="loc-item">
+                        <span class="loc-label">Current Address:</span>
+                        <strong id="currentAddressText" class="loc-value">Detecting live address...</strong>
+                    </div>
+                    <div class="loc-coords-row">
+                        <div class="coord-pill">
+                            <span>Lat:</span> <strong id="currentLat">--</strong>
+                        </div>
+                        <div class="coord-pill">
+                            <span>Lon:</span> <strong id="currentLon">--</strong>
+                        </div>
+                        <div class="coord-pill">
+                            <span>Accuracy:</span> <strong id="currentAccuracy">--</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaflet Interactive Map -->
+                <div id="safetyMap" class="safety-map-container"></div>
+
+                <!-- Safe Haven Quick Directory -->
+                <div class="safe-haven-directory-section">
+                    <div class="section-title-row">
+                        <h4>🛡️ Nearest 24/7 Safe Havens (Walkable Safe Zones)</h4>
+                    </div>
+                    <div id="safeHavensList" class="safe-havens-grid">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Nearest Police Stations Section -->
+                <div class="nearest-police-section" style="margin-top: 20px;">
+                    <h4>🚔 Closest Police Stations & Patrol Hubs</h4>
+                    <div id="policeStationsList" class="police-list">
+                        <div class="loading-spinner-box">
+                            <span class="spinner"></span>
+                            <p>Scanning police patrol stations in radius...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: AUTONOMOUS AI SAFETY SCANNER (NO MANUAL FORMS!) -->
+            <div class="card ai-scanner-card">
+                <div class="card-header">
+                    <div class="header-left">
+                        <h3>🤖 Autonomous AI Safety Scanner</h3>
+                        <span class="badge-ai-model">RandomForest Core v2.0</span>
+                    </div>
+                    <button type="button" class="btn-auto-fill" onclick="runAutonomousAIScan()">⚡ Rescan Area</button>
+                </div>
+
+                <p class="section-desc">AI automatically calculates environmental vulnerability, solar day/night illumination, police response latency, and crowd density without manual inputs.</p>
+
+                <!-- Quick Scenario Pill Selector -->
+                <div class="scenario-selector-box">
+                    <span class="scenario-label">Current Scenario Mode:</span>
+                    <div class="scenario-pills">
+                        <button type="button" class="scenario-pill active" data-scenario="auto" onclick="setScenarioMode('auto', this)">⚡ Autonomous Auto-Detect</button>
+                        <button type="button" class="scenario-pill" data-scenario="walking" onclick="setScenarioMode('walking', this)">🚶‍♀️ Walking Alone</button>
+                        <button type="button" class="scenario-pill" data-scenario="cab" onclick="setScenarioMode('cab', this)">🚕 Cab / Ride Tracker</button>
+                        <button type="button" class="scenario-pill" data-scenario="deserted" onclick="setScenarioMode('deserted', this)">🌌 Deserted / Dark Road</button>
+                        <button type="button" class="scenario-pill" data-scenario="transit" onclick="setScenarioMode('transit', this)">🚉 Public Transit / Bus</button>
+                        <button type="button" class="scenario-pill" data-scenario="residential" onclick="setScenarioMode('residential', this)">🏡 Residential</button>
+                    </div>
+                </div>
+
+                <!-- LIVE CIRCULAR AI RISK GAUGE -->
+                <div class="ai-risk-gauge-container">
+                    <div class="circular-gauge-box">
+                        <svg class="gauge-svg" viewBox="0 0 160 160">
+                            <circle class="gauge-bg" cx="80" cy="80" r="70"></circle>
+                            <circle id="gaugeProgress" class="gauge-progress" cx="80" cy="80" r="70"></circle>
+                        </svg>
+                        <div class="gauge-content">
+                            <span id="aiRiskScoreNumber" class="gauge-score">--</span>
+                            <span class="gauge-unit">% RISK</span>
+                        </div>
+                    </div>
+
+                    <div class="gauge-verdict-box">
+                        <span class="verdict-label">AI Calculated Threat Level:</span>
+                        <h4 id="aiRiskVerdict" class="verdict-text verdict-loading">Scanning Environment...</h4>
+                        <p id="aiSummaryText" class="verdict-desc">Analyzing spatial landmarks, lighting cycle, and safety indices...</p>
+                        <span id="aiScanTime" class="scan-timestamp">Last updated: Just now</span>
+                    </div>
+                </div>
+
+                <!-- AI ENVIRONMENTAL FACTOR BREAKDOWN BARS -->
+                <div class="ai-factors-card">
+                    <h4>📊 AI Environmental Vulnerability Breakdown</h4>
+                    
+                    <div class="factor-item">
+                        <div class="factor-label-row">
+                            <span>🌙 Night-Time & Illumination Risk</span>
+                            <strong id="valLighting">--%</strong>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="barLighting" class="progress-fill fill-red" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="factor-item">
+                        <div class="factor-label-row">
+                            <span>🏚️ Isolation & Crowd Density Vulnerability</span>
+                            <strong id="valIsolation">--%</strong>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="barIsolation" class="progress-fill fill-orange" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="factor-item">
+                        <div class="factor-label-row">
+                            <span>🚔 Police Emergency Dispatch Latency</span>
+                            <strong id="valPoliceDelay">--%</strong>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="barPoliceDelay" class="progress-fill fill-blue" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="factor-item">
+                        <div class="factor-label-row">
+                            <span>🚊 Public Transit & Exit Accessibility</span>
+                            <strong id="valTransit">--%</strong>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="barTransit" class="progress-fill fill-green" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Action Trigger when High Risk -->
+                <div id="highRiskActionBanner" class="high-risk-alert-box" style="display: none;">
+                    <div class="alert-text">
+                        <strong>⚠️ High Threat Conditions Detected!</strong>
+                        <p>Keep your phone unlocked with finger on the 1-Click Call button.</p>
+                    </div>
+                    <button type="button" class="btn-instant-police-alert" onclick="callPoliceDirect('112')">📞 CALL 112 NOW</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- EMERGENCY SOS FULL MODAL (Triggered on SOS Click) -->
+    <div id="sosModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content sos-modal-box">
+            <div class="sos-modal-header">
+                <div class="sos-siren-animation">🚨</div>
+                <h2>EMERGENCY POLICE SOS DISPATCHED!</h2>
+                <p>Your coordinates have been registered and distress signals generated.</p>
+            </div>
+
+            <div class="sos-info-card">
+                <div class="sos-detail-row">
+                    <span class="lbl">Incident ID:</span>
+                    <strong id="modalIncidentId" class="val">Generating...</strong>
+                </div>
+                <div class="sos-detail-row">
+                    <span class="lbl">Exact GPS:</span>
+                    <strong id="modalCoordinates" class="val">Detecting...</strong>
+                </div>
+                <div class="sos-detail-row">
+                    <span class="lbl">Current Address:</span>
+                    <strong id="modalAddress" class="val">Detecting...</strong>
+                </div>
+                <div class="sos-detail-row">
+                    <span class="lbl">Nearest Police Station:</span>
+                    <strong id="modalNearestPolice" class="val highlight-station">Searching...</strong>
+                </div>
+            </div>
+
+            <!-- Primary 1-Click Real Call Button in Modal -->
+            <div style="padding: 0 20px 12px 20px;">
+                <button type="button" class="btn-modal-primary-call" onclick="callPoliceDirect('112')">
+                    <span>📞 REAL 1-CLICK CALL TO POLICE (112)</span>
+                </button>
+            </div>
+
+            <!-- Action Buttons Grid -->
+            <div class="modal-actions-grid">
+                <button type="button" class="modal-action-btn btn-modal-wa" onclick="shareWhatsAppSOS()">
+                    <span class="action-emoji">💬</span>
+                    <div class="action-text">
+                        <strong>WHATSAPP SOS ALERT</strong>
+                        <small>Send Live Maps Pin to Contacts</small>
+                    </div>
+                </button>
+
+                <button type="button" class="modal-action-btn btn-modal-sms" onclick="shareSmsSOS()">
+                    <span class="action-emoji">✉️</span>
+                    <div class="action-text">
+                        <strong>SEND SMS DISTRESS</strong>
+                        <small>Text GPS Link to Contacts</small>
+                    </div>
+                </button>
+
+                <a id="modalNavigateBtn" href="#" target="_blank" class="modal-action-btn btn-modal-nav">
+                    <span class="action-emoji">🗺️</span>
+                    <div class="action-text">
+                        <strong>NAVIGATE TO POLICE</strong>
+                        <small>Turn-by-turn Route Map</small>
+                    </div>
+                </a>
+
+                <button type="button" class="modal-action-btn btn-modal-cloud" onclick="triggerCloudVoiceDispatch()">
+                    <span class="action-emoji">🤖</span>
+                    <div class="action-text">
+                        <strong>AI CLOUD VOICE DISPATCH</strong>
+                        <small>Automated Voice Call to Police</small>
+                    </div>
+                </button>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-siren-toggle" onclick="toggleAudioAlarm()">
+                    <span id="modalSirenIcon">🔊</span> <span id="modalSirenText">Mute Siren Alarm</span>
+                </button>
+                <button type="button" class="btn-close-modal" onclick="closeSosModal()">I Am Safe / Close Window</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAKE / DISGUISE INCOMING CALL FULL SCREEN OVERLAY -->
+    <div id="fakeCallOverlay" class="fake-call-screen" style="display: none;">
+        <div class="fake-call-container">
+            <div class="fake-caller-meta">
+                <div class="fake-caller-avatar">❤️</div>
+                <h2 id="fakeCallerName">Mom (Calling...)</h2>
+                <span id="fakeCallStatus" class="fake-call-subtitle">Mobile +91 98301 23456</span>
+                <span id="fakeCallTimer" class="fake-call-duration" style="display: none;">00:00</span>
+            </div>
+
+            <!-- Incoming State: Accept / Decline -->
+            <div id="fakeCallIncomingActions" class="fake-call-buttons-row">
+                <button type="button" class="fake-call-btn btn-decline" onclick="endFakeCall()">
+                    <span class="call-btn-icon">📵</span>
+                    <span>Decline</span>
+                </button>
+                <button type="button" class="fake-call-btn btn-accept" onclick="acceptFakeCall()">
+                    <span class="call-btn-icon">📞</span>
+                    <span>Accept</span>
+                </button>
+            </div>
+
+            <!-- In-Call Active State -->
+            <div id="fakeCallActiveActions" class="fake-active-actions" style="display: none;">
+                <div class="fake-grid-tools">
+                    <div class="fake-tool"><span>🔇</span><small>Mute</small></div>
+                    <div class="fake-tool"><span>🔢</span><small>Keypad</small></div>
+                    <div class="fake-tool"><span>🔊</span><small>Speaker</small></div>
+                </div>
+                <button type="button" class="fake-call-btn btn-decline" style="width: 100%; margin-top: 25px;" onclick="endFakeCall()">
+                    <span class="call-btn-icon">📵</span>
+                    <span>End Call</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EMERGENCY CONTACTS CONFIG MODAL -->
+    <div id="contactsModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content contacts-modal-box">
+            <div class="contacts-modal-header">
+                <h3>⚙️ Emergency Trusted Contacts</h3>
+                <button type="button" class="btn-close-x" onclick="closeContactsModal()">✕</button>
+            </div>
+            <p class="contacts-desc">Add phone numbers of your parents, family, or friends. When SOS is triggered, distress alerts will be prepared directly for these contacts.</p>
+
+            <form id="contactForm" onsubmit="saveNewContact(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Contact Name</label>
+                        <input type="text" id="contactName" placeholder="e.g. Mom / Dad / Friend" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone / WhatsApp Number</label>
+                        <input type="tel" id="contactPhone" placeholder="e.g. +919876543210" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-add-contact">+ Add Emergency Contact</button>
+            </form>
+
+            <div class="saved-contacts-list">
+                <h4>Saved Emergency Contacts</h4>
+                <div id="contactsListContainer">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS for OpenStreetMap -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Custom Application JS -->
+    <script src="./script.js"></script>
+</body>
+
+</html>
+

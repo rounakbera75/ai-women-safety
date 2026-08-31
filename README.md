@@ -1,25 +1,49 @@
-﻿# 🛡️ Suraksha AI (সুরক্ষা AI) - Autonomous Women Safety, Telephony & Real Emergency Defense Platform
+# 🛡️ Suraksha AI (সুরক্ষা AI) - Autonomous Women Safety & Emergency Defense Platform
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Flask](https://img.shields.io/badge/Framework-Flask-black.svg)](https://flask.palletsprojects.com/)
-[![Scikit-Learn](https://img.shields.io/badge/AI%20Model-RandomForest-orange.svg)](https://scikit-learn.org/)
-[![Leaflet](https://img.shields.io/badge/Maps-OpenStreetMap%20%2F%20Leaflet-green.svg)](https://leafletjs.com/)
-[![License](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/🚀_PERMANENT_LIVE_DEMO-OPEN_IN_BROWSER-00ff66?style=for-the-badge&logo=google-chrome&logoColor=black)](https://rounakbera75.github.io/ai-women-safety/)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rounakbera75/ai-women-safety)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Flask](https://img.shields.io/badge/framework-Flask-black.svg)](https://flask.palletsprojects.com/)
+[![Scikit-Learn](https://img.shields.io/badge/ML-RandomForest-orange.svg)](https://scikit-learn.org/)
+[![OpenStreetMap](https://img.shields.io/badge/Maps-OpenStreetMap%20%2F%20Leaflet-green.svg)](https://leafletjs.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-An intelligent, next-generation **Autonomous AI Women Safety Platform** that combines **Autonomous AI Environmental Threat Prediction**, **1-Click Direct Real Police Calling (`tel:112`)**, **Guardian Safe Journey / Auto & Cab Ride Tracking with Dead-Man's Switch**, **WhatsApp Live Location & GPS Tracking Broadcast**, **🎙️ Hands-Free Voice Distress Threat Sentinel**, and **📱 Fake Incoming Call Shield**.
+> ### 🌐 [👉 CLICK HERE TO OPEN 24/7 PERMANENT LIVE PROJECT IN YOUR BROWSER 👈](https://rounakbera75.github.io/ai-women-safety/)
+> **Direct Live Link (Phone, Laptop, Tablet & Browser Ready - 24/7 Always Online)**:  
+> 🔗 **[https://rounakbera75.github.io/ai-women-safety/](https://rounakbera75.github.io/ai-women-safety/)**  
+> *(Zero installation or setup needed — 100% accessible worldwide from any device at any time!)*
 
 ---
 
-## 🌟 Key Features
+### 📱 Direct Live Features Directory
 
-### 1. 🤖 Autonomous AI Environment Scanner (No Manual Forms!)
-- Completely eliminates manual dropdown forms.
-- The AI autonomously calculates vulnerability based on:
-  - **Solar Day/Night Illumination Cycle** (device time & solar clock).
-  - **Police Response Latency** (spatial proximity to closest police station).
-  - **Isolation vs Footfall Density** (live scenario and urban landmark mapping).
-- **Live SVG Circular Risk Gauge** with animated stroke percentage and vulnerability breakdown bars (Lighting, Isolation, Police Delay, Transit).
-- **1-Click Quick Scenario Modes**:
+| Feature Module | Direct Live URL | Description |
+| :--- | :--- | :--- |
+| 🚨 **1-Click Police Call (112)** | [👉 Open Command Center](https://rounakbera75.github.io/ai-women-safety/) | Direct native telephony dialing to 112 Central Police Dispatch |
+| 🤖 **Autonomous AI Scanner** | [👉 Open AI Risk Gauge](https://rounakbera75.github.io/ai-women-safety/#ai-scanner) | Real-time environment risk scoring & solar day/night vulnerability analysis |
+| 🛺 **Guardian Safe Journey** | [👉 Open Ride Companion](https://rounakbera75.github.io/ai-women-safety/#journey-section) | Auto/Cab/Walk tracking with Dead-Man's Switch countdown |
+| 💬 **WhatsApp Live SOS Pin** | [👉 Open WhatsApp Dispatch](https://rounakbera75.github.io/ai-women-safety/) | 1-Click live Google Maps pin broadcast to family & emergency contacts |
+| 🎙️ **Voice Threat Sentinel** | [👉 Open Voice Sentinel](https://rounakbera75.github.io/ai-women-safety/) | Hands-free keyword & scream detection ("Help", "বাঁচাও", "Save me") |
+| 📱 **Fake Call Disguise Shield** | [👉 Open Fake Call Shield](https://rounakbera75.github.io/ai-women-safety/) | Realistic incoming call simulation ("Mom Calling...") with talk timer |
+| 🗺️ **Safe Haven Radar Map** | [👉 Open Safe Haven Map](https://rounakbera75.github.io/ai-women-safety/#map-section) | Interactive GPS map with 24/7 Police Outposts & walking navigation |
+| ⚙️ **Emergency Contacts Manager**| [👉 Open Contacts Manager](https://rounakbera75.github.io/ai-women-safety/) | Local persistence of trusted guardian numbers for rapid SOS alerts |
+
+---
+
+## 🌟 Core Architectural Modules
+
+### 1. 🚨 One-Click Real Police Telephony & 110dB Emergency Siren
+- **Direct 1-Click Call (`tel:112` / `tel:1091`)**: Instant direct mobile network dialing to Central Police Emergency Dispatch.
+- **Synthesized 110dB Audio Alarm**: Multi-frequency acoustic oscillation created via browser Web Audio API to startle attackers without requiring audio files.
+- **Visual Strobe Alert**: High-contrast flashing visual defense for night-time visibility.
+
+### 2. 🤖 Autonomous AI Environmental Threat Scanner
+- **No Manual Forms**: The AI autonomously analyzes the environment using:
+  - Solar Day/Night Illumination Cycle.
+  - Proximity and estimated response latency to closest police station.
+  - Isolation Index vs Footfall Density.
+- **Live SVG Circular Risk Gauge**: Dynamic gauge displaying composite risk scores (0-100%) and threat level classification (`SAFE`, `MODERATE`, `CRITICAL`).
+- **Interactive Quick Scenarios**:
   - `⚡ Autonomous Auto-Detect`
   - `🚶‍♀️ Walking Alone at Night`
   - `🚕 Cab / Ride Tracker`
@@ -27,53 +51,27 @@ An intelligent, next-generation **Autonomous AI Women Safety Platform** that com
   - `🚉 Public Transit / Bus Hub`
   - `🏡 Residential Area`
 
----
+### 3. 🛺 Guardian Safe Journey Companion & Dead-Man's Switch
+- Tailored for women traveling alone in Auto Rickshaws, Cabs (Uber/Ola/InDrive), Solo Night Walks, or Public Buses.
+- **Workflow**:
+  1. Select Ride type, vehicle number/note, destination, and duration.
+  2. Initiates tracking and opens WhatsApp with formatted message + live Google Maps pin.
+  3. Real-time countdown timer displayed on screen.
+  4. Safe Arrival check-in sends confirmation to family and disarms tracking.
+  5. **⚠️ Automatic Dead-Man's Switch**: If the countdown hits `00:00` without check-in, the system **automatically sounds the 110dB emergency siren, alerts emergency contacts with GPS, and dials Police 112**!
 
-### 2. 🛺 Guardian Safe Journey Companion (Auto / Cab / Walk Protection Mode)
-- Built for women traveling alone in Auto Rickshaws, Cabs (Uber/Ola/InDrive), Solo Night Walks, or Public Buses.
-- **How it works:**
-  1. Select Ride type (`🛺 Auto`, `🚕 Cab`, `🚶‍♀️ Walk Alone`), enter vehicle note (e.g. `WB-02-1234`), destination, and estimated duration.
-  2. Click **"🟢 Start Safe Journey & Share WhatsApp Tracking"**.
-  3. Automatically generates and opens a formatted WhatsApp message to family/friends with the live Google Maps link, vehicle note, and check-in deadline.
-  4. Starts a real-time countdown timer on the user's screen.
-  5. If the user reaches safely, they click **"✅ I Reached Safely"** to disarm tracking.
-  6. **⚠️ Automatic Dead-Man's Switch**: If the countdown timer reaches `00:00` without safe check-in, the system **automatically sounds the 110dB emergency siren, triggers the full emergency SOS, alerts WhatsApp contacts with last known GPS, and initiates direct call to Police 112**!
-
----
-
-### 3. 📞 Instant 1-Click Real Police Calling (112 / 100)
-- **Direct Real Call**: Clicking the primary **"DIRECT 1-CLICK CALL TO POLICE (112)"** button natively launches the mobile dialer and immediately dials the National Police Emergency Helpline `112`.
-- **AI Automated Cloud Voice Call Dispatch (`/api/dispatch-police-call`)**:
-  - Integrated with Twilio Cloud Telephony to place automated voice calls with speech synthesis stating the victim's exact GPS coordinates and street address to emergency control dispatchers.
-
----
-
-### 4. 💬 WhatsApp Live SOS & Continuous GPS Broadcast
-- One-click instant WhatsApp distress sharing button.
-- Generates a pre-formatted distress message containing:
-  - Exact live street address and landmark.
-  - GPS coordinates (latitude, longitude, accuracy).
-  - Direct live Google Maps link (`https://maps.google.com/?q=lat,lon`).
-  - Nearest police station name, distance, and direct phone number.
-
----
-
-### 5. 🎙️ Hands-Free AI Voice Threat & Scream Sentinel
+### 4. 🎙️ Hands-Free AI Voice Threat & Scream Sentinel
 - Built with Web Speech API and Web Audio API.
-- Continuously listens in the background for distress keywords:
-  - English, Bengali & Hindi triggers: `"Help"`, `"বাঁচাও (Bachao)"`, `"Save me"`, `"Police"`, `"ছেড়ে দাও (Chhoro)"`, `"Emergency"`, `"Danger"`.
-- When any keyword or high-decibel scream is detected, it **automatically triggers the full emergency SOS protocol hands-free** without needing to touch the phone.
+- Continuously listens in background for distress keywords:
+  - Multilingual triggers: `"Help"`, `"বাঁচাও (Bachao)"`, `"Save me"`, `"Police"`, `"Emergency"`, `"Danger"`, `"Attack"`, `"Stop"`, `"Chhoro"`.
+- Automatically activates emergency protocol without touching the phone.
 
----
+### 5. 📱 Disguise / Fake Incoming Call Shield
+- Realistic incoming call interface ("Mom ❤️ Calling...").
+- Synthesizes mobile phone ringtone.
+- Interactive **Accept** button transitions to active in-call screen with live talk timer and synthesized voice audio to deter suspicious drivers or stalkers.
 
-### 6. 📱 Disguise / Fake Incoming Call Shield
-- Realistic incoming call overlay ("Mom ❤️ Calling...").
-- Synthesizes authentic mobile incoming ringtone cadence.
-- Interactive **Accept** button that transitions into an in-call screen with live talk timer (`00:01`, `00:02`...) so the user can pretend they are in a real phone conversation with family to deter suspicious cab drivers or stalkers.
-
----
-
-### 7. 📍 Safe Haven 24/7 Radar & Interactive Leaflet Map
+### 6. 🗺️ Safe Haven 24/7 Radar & Interactive Leaflet Map
 - Discovers verified 24/7 safe zones near the user:
   - 24/7 Police Assistance Booths & Outposts
   - 24-Hour Pharmacies & Chemists
@@ -83,51 +81,51 @@ An intelligent, next-generation **Autonomous AI Women Safety Platform** that com
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## 🛠️ Technology Stack
 
-- **Backend**: Python 3.10+, Flask, Pandas, NumPy, Scikit-Learn, Joblib, Nominatim OpenStreetMap API, Overpass API.
-- **Frontend**: Modern HTML5, Vanilla JavaScript (ES6+), Responsive CSS3 (Dark Mode Cyber-Defense Theme), Leaflet.js.
-- **APIs & Web Capabilities**:
-  - HTML5 Geolocation API (`watchPosition`)
-  - Web Audio API (Siren synthesizer, Ringtone generator)
-  - Web Speech API (`SpeechRecognition` hands-free trigger)
-  - Twilio Voice API (Cloud Emergency Dispatch)
-  - WhatsApp Click-to-Chat API
+- **Machine Learning & AI**: Scikit-Learn `RandomForestClassifier`, Joblib.
+- **Backend & APIs**: Python 3.10+, Flask, Nominatim OpenStreetMap Geocoding API, Overpass API.
+- **Frontend Architecture**: HTML5, Vanilla ES6+ JavaScript, CSS3 Dark Defense Theme, Leaflet.js.
+- **Browser Web APIs**: HTML5 Geolocation API, Web Audio API, Web Speech API, LocalStorage.
+- **Deployment**: GitHub Pages (Client-side 24/7 Live), Render / Gunicorn (Flask Backend).
 
 ---
 
-## 🚀 Quick Start Guide
+## 💻 Local Installation & Setup
 
-### 1. Clone or Download Repository
+### Prerequisites
+- Python 3.10 or higher
+- Git
+
+### 1. Clone the Repository
 ```bash
-git clone https://github.com/<your-username>/AI-Women-Safety.git
-cd AI-Women-Safety
+git clone https://github.com/rounakbera75/ai-women-safety.git
+cd ai-women-safety
 ```
 
-### 2. Create Virtual Environment & Install Dependencies
+### 2. Create and Activate Virtual Environment
 ```bash
 # Windows
 python -m venv .venv
-.\.venv\Scripts\activate
+.venv\Scripts\activate
 
-# Install requirements
-pip install flask pandas numpy scikit-learn joblib
+# Linux / macOS
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-### 3. Run the Application
+### 3. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run Application
 ```bash
 python app.py
 ```
-
-### 4. Open in Browser
-Visit **`http://127.0.0.1:5000`** on your browser or mobile phone on the same Wi-Fi network.
-
----
-
-## 🔒 Privacy & Safety Note
-This application runs client-side sensory and GPS monitoring directly in the user's browser. GPS coordinates are processed on-device and transmitted only during user-initiated SOS triggers or live WhatsApp sharing.
+Open your browser at `http://127.0.0.1:5000`.
 
 ---
 
 ## 📄 License
-This project is open-source and available under the [MIT License](LICENSE).
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
